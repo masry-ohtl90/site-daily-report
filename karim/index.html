@@ -80,7 +80,7 @@ function applyLang(root){
   for(const t of nodes){ if(t.parentElement&&t.parentElement.closest('textarea,[data-nt]')) continue; if(t.__o===undefined){ if(!/[\u0600-\u06FF]/.test(t.data)) continue; t.__o=t.data; } const v=LANG==='en'?tr(t.__o):t.__o; if(t.data!==v) t.data=v; }
   (root||document.body).querySelectorAll('[placeholder]').forEach(e=>{ if(e.__p===undefined){ if(!/[\u0600-\u06FF]/.test(e.placeholder)) return; e.__p=e.placeholder } e.placeholder=LANG==='en'?tr(e.__p):e.__p });
   document.documentElement.lang=LANG; document.documentElement.dir=LANG==='en'?'ltr':'rtl';
-  const b=document.getElementById('langbtn'); if(b) b.textContent=LANG==='en'?'ع':'EN';
+  const b=document.getElementById('langbtn'); if(b){const x=LANG==='en'?'ع':'EN'; if(b.textContent!==x) b.textContent=x}
   document.title=LANG==='en'?'Daily Report':'التقرير اليومي';
   _applying=false;
 }
