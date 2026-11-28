@@ -1,6 +1,6 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d3b66"><link rel="manifest" href="manifest.json"><title>التقرير اليومي - نسخة كريم</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d3b66"><link rel="manifest" href="manifest.json"><title>التقرير اليومي</title>
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230d3b66'/%3E%3C/svg%3E">
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f1f4f8;color:#14202e;direction:rtl;-webkit-text-size-adjust:100%}
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f1f4f8;color:#14202e;-webkit-text-size-adjust:100%}
 header{position:sticky;top:0;background:#0d3b66;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center;z-index:5}header .ver{background:#ffffff26;border-radius:10px;padding:2px 9px;font-size:12px}header #net{margin-inline-start:auto;font-size:12px}
 .off,.pend{font-style:normal;background:#f59e0b;color:#000;border-radius:8px;padding:2px 7px;margin-inline-start:4px}
 main{padding:12px 12px 90px;max-width:640px;margin:auto}
@@ -12,14 +12,85 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #c9d2dc;border-ra
 .btn{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:#0d3b66;color:#fff;font:inherit;font-weight:700}.btn.blue{background:#1d6fd6}.btn.green{background:#14833b}.btn.red{background:#c0392b}.btn.ghost{background:#e6ebf1;color:#14202e}.btn.small{display:inline-block;width:auto;margin:0;padding:6px 10px;font-size:13px}
 .b{display:inline-block;border-radius:9px;padding:2px 8px;font-size:12px;margin-inline-start:4px;color:#fff}.gray{background:#7b8794}.blue{background:#1d6fd6}.green{background:#14833b}.red{background:#c0392b}.amber{background:#f59e0b;color:#000}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.chip{border:1px solid #c9d2dc;background:#fff;border-radius:16px;padding:6px 12px;font:inherit;font-size:13px;white-space:nowrap}.chip.on{background:#0d3b66;color:#fff;border-color:#0d3b66}
-.login{max-width:380px;margin:8vh auto;padding:18px;text-align:center}.login form{text-align:right;background:#fff;border-radius:14px;padding:14px}.logo{font-size:44px}.sub,.hint{color:#5b6b7c;font-size:13px}.err{color:#c0392b;margin-top:8px;font-size:14px;min-height:18px}
+.login{max-width:380px;margin:8vh auto;padding:18px;text-align:center}.login form{text-align:start;background:#fff;border-radius:14px;padding:14px}.logo{font-size:44px}.sub,.hint{color:#5b6b7c;font-size:13px}.err{color:#c0392b;margin-top:8px;font-size:14px;min-height:18px}
 .empty{text-align:center;color:#7b8794;padding:30px}.kv{width:100%;border-collapse:collapse}.kv td{padding:7px 4px;border-bottom:1px solid #eef1f5;font-size:14px;vertical-align:top}.kv td:first-child{color:#5b6b7c;width:45%}
 .ms{display:flex;flex-wrap:wrap;gap:6px}.mc{display:flex;align-items:center;gap:6px;font-weight:400;margin:0;background:#f1f4f8;border-radius:8px;padding:6px 9px}.mc input{width:auto}.mc.big{background:#fff7e0;margin-top:14px;padding:10px}
 .note{background:#fff3cd;border-radius:10px;padding:10px;margin-top:10px}.urow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #eef1f5}
 #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90%}#toast.on{opacity:1}
+
+#langbtn{position:fixed;top:7px;inset-inline-end:8px;z-index:20;background:#ffffff33;color:#fff;border:1px solid #ffffff66;border-radius:14px;padding:4px 12px;font:inherit;font-size:13px;font-weight:700}header{padding-inline-end:62px}.login #langbtn{}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script>// Field definitions. [key, label, type, options, required, when]
+<script>const EN_DICT={
+'نسخة كريم':'Karim version','التقرير اليومي':'Daily Report','خطوط النقل 380kV':'380kV Transmission Lines',
+'اسم المستخدم (إنجليزي صغير، بدون مسافات)':'Username (lowercase English, no spaces)','اسم المستخدم أو كلمة المرور غلط':'Wrong username or password',
+'اسم المستخدم موجود':'Username already exists','اسم المستخدم':'Username','كلمة المرور الجديدة (8 حروف على الأقل)':'New password (at least 8 characters)',
+'كلمة المرور المؤقتة الجديدة (سلّمها له):':'New temporary password (hand it to the user):','كلمة المرور':'Password','كلمة مرور مؤقتة':'Temporary password','كلمة جديدة':'New password',
+'كلمتين المرور مش متطابقين':'Passwords do not match','تأكيدها':'Confirm it','تغيير كلمة المرور':'Change password','تم تغيير كلمة المرور':'Password changed','غيّر كلمة المرور المؤقتة':'Change your temporary password',
+'الحسابات بيعملها الأدمن فقط. أول دخول لازم يكون بالنت.':'Accounts are created by the admin only. First login needs internet.',
+'الحساب موقوف. كلم الأدمن.':'Account suspended. Contact the admin.','الحساب غير موجود':'Account not found','الحساب موقوف':'Account suspended','تعذر الدخول: ':'Could not sign in: ',
+'لازم نت أول مرة لتحميل التطبيق.':'Internet is needed the first time to load the app.','إعداد أول أدمن':'First admin setup','يشتغل مرة واحدة فقط قبل إنشاء أي حساب':'Runs once only, before any account exists',
+'دخول':'Sign in','خروج':'Sign out','حفظ':'Save','إلغاء':'Cancel','رجوع':'Back','إنشاء حساب مهندس':'Create engineer account','إنشاء':'Create','الاسم':'Name','الدور':'Role',
+'توليد':'Generate','المهندس لازم يغير كلمة المرور في أول دخول. سلّمله كلمة المرور بنفسك.':'The engineer must change the password at first login. Hand over the password yourself.',
+'الحسابات (':'Accounts (','موقوف':'Suspended','كلمة مؤقتة':'temporary password','إيقاف':'Suspend','تفعيل':'Activate','تم إنشاء الحساب':'Account created',
+'أدمن':'Admin','مدير مشروع':'Project manager','مهندس كهرباء':'Electrical engineer','مهندس مدني':'Civil engineer',
+'التقارير':'Reports','جديد':'New','الأبراج':'Towers','الإدارة':'Admin','حسابي':'My account','أوفلاين':'Offline','لم يُرفع':'Not uploaded','تقرير':'report','اترفع ':'Uploaded ','فشل رفع تقرير: ':'Report upload failed: ',
+'الكل':'All','تقاريري':'My reports','مسودات':'Drafts','مُرسلة':'Submitted','معتمدة':'Approved','مرفوضة':'Rejected','مسودة':'Draft','مُرسل':'Submitted','معتمد':'Approved','مرفوض':'Rejected',
+'مفيش تقارير هنا.':'No reports here.','تقرير جديد':'New report','تعديل تقرير':'Edit report','تعديل':'Edit','المرحلة':'Stage','التاريخ':'Date','رقم البرج':'Tower number','مثال: T-012':'e.g. T-012',
+'لا يوجد نشاط اليوم (No Activity Today)':'No activity today','لا يوجد نشاط اليوم.':'No activity today.','لا نشاط':'no activity','مفيش نشاط. تقدر تسجل ملاحظة بس.':'No activity. You can add a note only.',
+'حفظ كمسودة':'Save as draft','حفظ وإرسال للمدير':'Save and send to manager','اكتب رقم البرج':'Enter the tower number','ناقص: ':'Missing: ','نعم/لا':'Yes/No','نعم':'Yes','لا':'No',
+'تم الحفظ':'Saved','اتحفظ على الجهاز، هيترفع مع أول نت':'Saved on the device, will upload when internet returns','برج':'Tower','، ':', ',
+'تعليق (إلزامي عند الرفض)':'Comment (required when rejecting)','اعتماد':'Approve','رفض':'Reject','اكتب سبب الرفض':'Enter the reason for rejection','تم الاعتماد':'Approved','تم الرفض':'Rejected',
+'تعليق المدير:':'Manager comment:','العمود التاني: المراحل المعتمدة لكل برج.':'Second column: approved stages for each tower.','سجل الأبراج (':'Tower register (','لسه مفيش أبراج.':'No towers yet.',
+'إضافة أبراج':'Add towers','رقم برج في كل سطر (ممكن: رقم، نوع، أساس)':'One tower per line (number, type, foundation)','إضافة':'Add','تمت الإضافة':'Added',
+'مزامنة الآن':'Sync now','تمت المزامنة':'Synced','فيه تقارير لم تُرفع وهتضيع لو خرجت. تكمل؟':'Some reports are not uploaded and will be lost if you sign out. Continue?',
+'· المراحل P06 إلى P11 حقولها من وضعنا وليست من تصميم كلود.':'· Stages P06 to P11 use our own fields, not Claude\'s design.',
+// stages
+'المسح (Survey)':'Survey','التصاريح و ROW':'Permits & ROW','طرق الوصول (Access)':'Access roads','الأساسات (Foundations)':'Foundations','تركيب البرج (Erection)':'Tower erection',
+'شد الموصلات (Stringing)':'Stringing','الترخيم (Sagging)':'Sagging','التثبيت (Clipping)':'Clipping','الاختبارات (Testing)':'Testing','ما قبل التشغيل والتشغيل التجريبي':'Pre-commissioning & commissioning','التشغيل بالجهد (Energization)':'Energization',
+// fields
+'النشاط':'Activity','الجهاز':'Instrument','معايرة الجهاز سارية':'Instrument calibration valid','رقم الـ Benchmark':'Benchmark number','الانحراف الأفقي (mm)':'Horizontal deviation (mm)','الانحراف الرأسي (mm)':'Vertical deviation (mm)',
+'النتيجة':'Result','تقاطعات':'Crossings','يوجد عائق':'Obstruction present','ملاحظات':'Notes','النوع':'Type','ينطبق على (أبراج / Spans)':'Applies to (towers / spans)','رقم التصريح':'Permit number','الحالة':'Status',
+'تاريخ الانتهاء':'Expiry date','حالة الأرض':'Land status','سبب التعطيل':'Blocking reason','إجراء المتابعة':'Follow-up action','المقطع / البرج المخدوم':'Segment / tower served','الطول المنفذ (m)':'Length done (m)','العرض (m)':'Width (m)',
+'حالة السطح':'Surface condition','صالح لـ':'Suitable for','الطريق جاهز':'Road ready','قيود':'Restrictions','الطول الفعلي (m)':'Actual length (m)','العرض الفعلي (m)':'Actual width (m)','العمق الفعلي (m)':'Actual depth (m)',
+'نوع التربة':'Soil type','مطابق للـ Geotech':'Matches geotech','مياه جوفية':'Groundwater','الدعم':'Support','فحص التربة':'Bearing check','حواجز السلامة':'Safety fence','MIR الحديد':'Rebar MIR','رقم الـ Heat':'Heat number',
+'الغطاء الفعلي (mm)':'Actual cover (mm)','طن الحديد':'Rebar tonnage','منسوب الـ Stub (mm)':'Stub level (mm)','مسافة بين الـ Stubs (mm)':'Spacing between stubs (mm)','Earthing مدفون':'Earthing embedded','محطة الخرسانة':'Concrete plant',
+'الرتبة (Grade)':'Grade','الحجم الفعلي (m³)':'Actual volume (m³)','عدد الـ Trucks':'Number of trucks','حرارة الخرسانة (°C)':'Concrete temperature (°C)','رقم مجموعة المكعبات':'Cube set number','طريقة المعالجة':'Curing method',
+'مادة الردم':'Backfill material','عدد الطبقات':'Number of layers','نسبة الدمك (%)':'Compaction (%)','مقاومة الأرضي (Ω)':'Earth resistance (Ω)','IR قبول الأساس':'Foundation acceptance IR',
+'مرحلة اليوم':'Stage today','طريقة التركيب':'Erection method','رقم Lifting Plan':'Lifting plan number','فحص الونش ساري':'Crane inspection valid','نسبة تركيب الأعضاء (%)':'Members erected (%)','طن مركّب اليوم':'Tons erected today',
+'Bolts مشدودة بالـ Torque':'Bolts torqued','مقاومة الأرضي للأساس (Ω)':'Footing resistance (Ω)','لوحات الفازات مركّبة':'Phase plates installed','Punch items مفتوحة':'Open punch items','Handover للـ Stringing':'Handover to stringing',
+'القطاع (من برج إلى برج)':'Section (tower to tower)','الموصل / الفاز':'Conductor / phase','الطريقة':'Method','أرقام الـ Drums':'Drum numbers','الطول المشدود (m)':'Length strung (m)','أقصى شد (kN)':'Max tension (kN)',
+'حماية التقاطعات منفذة':'Crossing protection done','Earthing للموصل/الحبل مطبق':'Conductor/rope earthing applied','اللاسلكي شغال بين المواقع':'Radios working between sites','سرعة الرياح (m/s)':'Wind speed (m/s)','تلف في الموصل':'Conductor damage',
+'استلام الأبراج (Readiness) تم':'Tower readiness accepted','رقم تصريح العمل':'Work permit number','القطاع (Dead-end إلى Dead-end)':'Section (dead-end to dead-end)','الـ Ruling Span (m)':'Ruling span (m)','حرارة الموصل (°C)':'Conductor temperature (°C)',
+'Sag التصميم (m)':'Design sag (m)','Sag المقاس (m)':'Measured sag (m)','طريقة القياس':'Measuring method','نوع الـ Clamp':'Clamp type','الفازات المنفذة':'Phases done','عدد Spacers/Dampers المركبة':'Spacers/dampers installed',
+'Jumpers مركبة':'Jumpers installed','Torque مفحوص':'Torque checked','الـ Clearances مطابقة':'Clearances compliant','رقم IR':'IR number','نوع الاختبار':'Test type','البرج / القطاع':'Tower / section','القيمة المقاسة':'Measured value',
+'الوحدة':'Unit','حد القبول (من الـ Spec)':'Acceptance limit (from spec)','حضور الاستشاري/العميل':'Consultant/client witness','رقم التقرير':'Report number','Line Patrol نهائي تم':'Final line patrol done','Earthing مطابق':'Earthing compliant',
+'Clearances مطابقة':'Clearances compliant','كل الاختبارات مكتملة ومقبولة':'All tests complete and accepted','إعدادات الحماية منسقة مع المحطتين':'Protection settings coordinated with both stations','Bays جاهزة في المحطتين':'Bays ready at both stations',
+'رقم IR ما قبل التشغيل':'Pre-commissioning IR number','رقم تصريح التشغيل / Outage':'Energization / outage permit number','الخطوة':'Step','الجهد (kV)':'Voltage (kV)','تأكيد المحطتين':'Both stations confirmed',
+'Hold Point معتمد (PM)':'Hold point approved (PM)','مدة الشحن بدون حمل (hr)':'No-load charging duration (hr)','ملاحظات غير طبيعية (Corona/صوت/Trip)':'Abnormal observations (corona/noise/trip)','المراحل':'Stages'
+};
+const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
+let LANG=localStorage.getItem('dr-lang')||'ar';
+function tr(s){ if(LANG!=='en'||!s) return s; if(EN_DICT[s]!==undefined) return EN_DICT[s]; if(!/[\u0600-\u06FF]/.test(s)) return s; for(const k of EN_KEYS){ if(s.includes(k)) s=s.split(k).join(EN_DICT[k]); } return s; }
+let _applying=false;
+function applyLang(root){
+  _applying=true;
+  const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT); let n; const nodes=[];
+  while(n=w.nextNode()) nodes.push(n);
+  for(const t of nodes){ if(t.parentElement&&t.parentElement.closest('textarea,[data-nt]')) continue; if(t.__o===undefined){ if(!/[\u0600-\u06FF]/.test(t.data)) continue; t.__o=t.data; } const v=LANG==='en'?tr(t.__o):t.__o; if(t.data!==v) t.data=v; }
+  (root||document.body).querySelectorAll('[placeholder]').forEach(e=>{ if(e.__p===undefined){ if(!/[\u0600-\u06FF]/.test(e.placeholder)) return; e.__p=e.placeholder } e.placeholder=LANG==='en'?tr(e.__p):e.__p });
+  document.documentElement.lang=LANG; document.documentElement.dir=LANG==='en'?'ltr':'rtl';
+  const b=document.getElementById('langbtn'); if(b) b.textContent=LANG==='en'?'ع':'EN';
+  document.title=LANG==='en'?'Daily Report':'التقرير اليومي';
+  _applying=false;
+}
+function setLang(l){ LANG=l; localStorage.setItem('dr-lang',l); applyLang(document.body); }
+function initLang(){
+  const b=document.createElement('button'); b.id='langbtn'; b.onclick=()=>setLang(LANG==='en'?'ar':'en'); document.body.appendChild(b);
+  new MutationObserver(m=>{ if(_applying) return; applyLang(document.body); }).observe(document.body,{childList:true,subtree:true,characterData:false});
+  applyLang(document.body);
+}
+</script><script>// Field definitions. [key, label, type, options, required, when]
 // types: t text, n number, s select, b yes/no, d date, tm time, ta textarea, ms multi
 const Y='نعم/لا';
 const STAGES = {
@@ -179,7 +250,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sb=null, me=null, state={tab:'reports',reports:[],towers:[],users:[],filter:'all'};
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
-const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)};
+const toast=(m)=>{const t=$('#toast');t.textContent=tr(m);t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)};
 const online=()=>navigator.onLine;
 
 function boot(){
@@ -331,12 +402,12 @@ function viewForm(existing){
 function viewDetail(id){
   const r=allReports().find(x=>x.id===id); if(!r) return viewReports(); const S=STAGES[r.stage];
   const author=state.users.find(u=>u.id===r.author); 
-  const rows=S.f.filter(f=>r.data&&r.data[f[0]]!==undefined&&r.data[f[0]]!==''&&!(Array.isArray(r.data[f[0]])&&!r.data[f[0]].length)).map(f=>{let v=r.data[f[0]];if(f[2]==='b')v=v==='yes'?'نعم':'لا';if(Array.isArray(v))v=v.join('، ');return `<tr><td>${esc(f[1])}</td><td>${esc(v)}</td></tr>`}).join('');
+  const rows=S.f.filter(f=>r.data&&r.data[f[0]]!==undefined&&r.data[f[0]]!==''&&!(Array.isArray(r.data[f[0]])&&!r.data[f[0]].length)).map(f=>{let v=r.data[f[0]];if(f[2]==='b')v=v==='yes'?'نعم':'لا';if(Array.isArray(v))v=v.join('، ');return `<tr><td>${esc(f[1])}</td><td ${['t','ta','n','d'].includes(f[2])?'data-nt':''}>${esc(v)}</td></tr>`}).join('');
   const mine=r.author===me.id, canEdit=mine&&['draft','rejected'].includes(r.status)&&ROLE_STAGES[me.role].includes(r.stage);
   const canReview=me.role==='pm'&&r.status==='submitted'&&!r._pending;
-  $('#main').innerHTML=`<div class="card"><div class="row"><h2>${esc(S.name)}</h2>${stBadge(r)}</div><div class="meta">${esc(r.report_date)} · برج ${esc(r.tower_no||'—')}${author?' · '+esc(author.full_name||author.username):''}</div>
+  $('#main').innerHTML=`<div class="card"><div class="row"><h2>${esc(S.name)}</h2>${stBadge(r)}</div><div class="meta">${esc(r.report_date)} · برج ${esc(r.tower_no||'—')}${author?' · <span data-nt>'+esc(author.full_name||author.username)+'</span>':''}</div>
   ${r.no_activity?'<p>لا يوجد نشاط اليوم.</p>':''}<table class="kv">${rows}</table>
-  ${r.review_comment?`<div class="note">تعليق المدير: ${esc(r.review_comment)}</div>`:''}
+  ${r.review_comment?`<div class="note">تعليق المدير: <span data-nt>${esc(r.review_comment)}</span></div>`:''}
   ${canEdit?'<button class="btn" id="ed">تعديل</button>':''}
   ${canReview?'<label>تعليق (إلزامي عند الرفض)</label><textarea id="rc" rows="2"></textarea><button class="btn green" id="ap">اعتماد</button><button class="btn red" id="rj">رفض</button>':''}
   <button class="btn ghost" id="bk">رجوع</button></div>`;
@@ -361,24 +432,24 @@ function viewAdmin(){
   <label>الاسم</label><input id="nn" required><label>الدور</label><select id="nr">${['civil','ee','pm','admin'].map(r=>`<option value="${r}">${ROLE_NAMES[r]}</option>`).join('')}</select>
   <label>كلمة مرور مؤقتة</label><div class="row"><input id="npw" required minlength="8"><button type="button" class="btn small" id="gp">توليد</button></div>
   <button class="btn">إنشاء</button><div class="hint">المهندس لازم يغير كلمة المرور في أول دخول. سلّمله كلمة المرور بنفسك.</div></form></div>
-  <div class="card"><h2>الحسابات (${state.users.length})</h2>${state.users.map(u=>`<div class="urow"><div><b>${esc(u.username)}</b> · ${esc(u.full_name)}<br><small>${ROLE_NAMES[u.role]} ${u.active?'':'· <span class="red">موقوف</span>'} ${u.must_change?'· كلمة مؤقتة':''}</small></div>
+  <div class="card"><h2>الحسابات (${state.users.length})</h2>${state.users.map(u=>`<div class="urow"><div><b>${esc(u.username)}</b> · <span data-nt>${esc(u.full_name)}</span><br><small>${ROLE_NAMES[u.role]} ${u.active?'':'· <span class="red">موقوف</span>'} ${u.must_change?'· كلمة مؤقتة':''}</small></div>
   ${u.id===me.id?'':`<div><button class="btn small" data-a="rp" data-id="${u.id}">كلمة جديدة</button> <button class="btn small ghost" data-a="sp" data-id="${u.id}" data-v="${u.active?0:1}">${u.active?'إيقاف':'تفعيل'}</button></div>`}</div>`).join('')}</div>`;
   $('#gp').onclick=()=>{$('#npw').value=genPw()};
   $('#uf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.rpc('admin_create_user',{p_username:$('#nu').value,p_password:$('#npw').value,p_name:$('#nn').value,p_role:$('#nr').value});
     if(error) return toast(error.message.includes('duplicate')?'اسم المستخدم موجود':error.message); await loadAll(); viewAdmin(); toast('تم إنشاء الحساب');};
   document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{
     if(b.dataset.a==='sp'){const {error}=await sb.rpc('admin_set_active',{p_user:b.dataset.id,p_active:b.dataset.v==='1'}); if(error) return toast(error.message);}
-    else {const pw=genPw(); const {error}=await sb.rpc('admin_reset_password',{p_user:b.dataset.id,p_password:pw}); if(error) return toast(error.message); prompt('كلمة المرور المؤقتة الجديدة (سلّمها له):',pw);}
+    else {const pw=genPw(); const {error}=await sb.rpc('admin_reset_password',{p_user:b.dataset.id,p_password:pw}); if(error) return toast(error.message); prompt(tr('كلمة المرور المؤقتة الجديدة (سلّمها له):'),pw);}
     await loadAll(); viewAdmin();});
 }
 function viewMe(){
-  $('#main').innerHTML=`<div class="card"><h2>${esc(me.full_name||me.username)}</h2><div class="meta">@${esc(me.username)} · ${ROLE_NAMES[me.role]}</div>
+  $('#main').innerHTML=`<div class="card"><h2 data-nt>${esc(me.full_name||me.username)}</h2><div class="meta">@${esc(me.username)} · ${ROLE_NAMES[me.role]}</div>
   <button class="btn" id="cp">تغيير كلمة المرور</button><button class="btn ghost" id="sy">مزامنة الآن</button><button class="btn red" id="lo">خروج</button>
   <p class="hint">${VERSION_LABEL} · المراحل P06 إلى P11 حقولها من وضعنا وليست من تصميم كلود.</p></div>`;
   $('#cp').onclick=()=>changePwScreen(false); $('#sy').onclick=async()=>{await syncOutbox();await loadAll();render();toast('تمت المزامنة')};
-  $('#lo').onclick=async()=>{ if(outbox().length&&!confirm('فيه تقارير لم تُرفع وهتضيع لو خرجت. تكمل؟')) return; localStorage.removeItem('dr-outbox');localStorage.removeItem('dr-cache');localStorage.removeItem('dr-me'); await sb.auth.signOut(); loginScreen();};
+  $('#lo').onclick=async()=>{ if(outbox().length&&!confirm(tr('فيه تقارير لم تُرفع وهتضيع لو خرجت. تكمل؟'))) return; localStorage.removeItem('dr-outbox');localStorage.removeItem('dr-cache');localStorage.removeItem('dr-me'); await sb.auth.signOut(); loginScreen();};
 }
 window.addEventListener('offline',()=>{if(me)render()}); window.addEventListener('online',()=>{if(me)render()});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-window.addEventListener('load',boot);
+window.addEventListener('load',()=>{initLang();boot()});
 </script></body></html>
