@@ -19,9 +19,11 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #c9d2dc;border-ra
 #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90%}#toast.on{opacity:1}
 
 #langbtn{position:fixed;top:7px;inset-inline-end:8px;z-index:20;background:#ffffff33;color:#fff;border:1px solid #ffffff66;border-radius:14px;padding:4px 12px;font:inherit;font-size:13px;font-weight:700}header{padding-inline-end:62px}.login #langbtn{}
+.act{border:1px solid #dde4ec;border-radius:12px;padding:10px;margin-top:12px;background:#fafcff}
+.ov{position:fixed;inset:0;background:#0008;z-index:30;display:flex;align-items:flex-end}.sheet{background:#fff;width:100%;max-height:82vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px;max-width:640px;margin:auto}
+.pk{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:start;padding:13px 6px;border:0;border-bottom:1px solid #eef1f5;background:none;font:inherit;color:inherit}
 </style></head><body><div id="app"></div><div id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script>const EN_DICT={
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script>const EN_DICT={
 'نسخة كريم':'Karim version','التقرير اليومي':'Daily Report','خطوط النقل 380kV':'380kV Transmission Lines',
 'اسم المستخدم (إنجليزي صغير، بدون مسافات)':'Username (lowercase English, no spaces)','اسم المستخدم أو كلمة المرور غلط':'Wrong username or password',
 'اسم المستخدم موجود':'Username already exists','اسم المستخدم':'Username','كلمة المرور الجديدة (8 حروف على الأقل)':'New password (at least 8 characters)',
@@ -90,6 +92,27 @@ function initLang(){
   new MutationObserver(m=>{ if(_applying) return; applyLang(document.body); }).observe(document.body,{childList:true,subtree:true,characterData:false});
   applyLang(document.body);
 }
+</script><script>Object.assign(EN_DICT,{
+'تحديد مواقع الأبراج (Tower Spotting)':'Tower Spotting','حفر الاستكشاف (Borehole)':'Borehole','قياس المقاومة النوعية للتربة (ERT)':'ERT (soil resistivity)','طريق الوصول (Access Road)':'Access Road',
+'منصة البرج (Structure Pad)':'Structure Pad','الحفر (Excavation)':'Excavation','الحفر بالأوجر (Augering)':'Augering','الـ Stubs والـ Template (Stubs and Template)':'Stubs and Template','التأريض (Grounding)':'Grounding',
+'أعمال الخرسانة (Concrete Work)':'Concrete Work','الردم (Backfilling)':'Backfilling','تجميع البرج (Tower Assembly)':'Tower Assembly','تركيب البرج (Tower Erection)':'Tower Erection','تعليق العوازل (Insulators Hanging)':'Insulators Hanging',
+'شد الموصلات (Stringing)':'Stringing','الترخيم (Sagging)':'Sagging','التثبيت (Clipping)':'Clipping','الاختبارات (Testing)':'Testing','ما قبل التشغيل (Pre-commissioning)':'Pre-commissioning','التشغيل بالجهد (Energized)':'Energized',
+'رقم الـ Borehole':'Borehole number','العمق (m)':'Depth (m)','طريقة الحفر':'Drilling method','منسوب المياه الجوفية (m)':'Groundwater level (m)','قراءات SPT':'SPT readings','عينات مأخوذة':'Samples taken','أُرسلت للمعمل':'Sent to lab',
+'الطريقة':'Method','المسافة بين الأقطاب (m)':'Electrode spacing (m)','المقاومة النوعية (Ω.m)':'Resistivity (Ω.m)','حالة التربة وقت القياس':'Soil condition at measurement',
+'أبعاد المنصة (m)':'Pad dimensions (m)','المنسوب (m)':'Level (m)','المادة':'Material','نسبة الدمك (%)':'Compaction (%)','الميل والصرف مطابق':'Slope and drainage compliant',
+'القطر (mm)':'Diameter (mm)','العمق الفعلي (m)':'Actual depth (m)','استخدام Casing':'Casing used','مياه جوفية':'Groundwater','تنظيف القاع':'Bottom cleaned',
+'Template مستخدم':'Template used','منسوب الـ Stub (mm)':'Stub level (mm)','المسافة بين الـ Stubs (mm)':'Stub spacing (mm)','الرأسية (Verticality) مطابقة':'Verticality compliant','فرق القطرين (mm)':'Diagonal difference (mm)','مراجعة المساح':'Surveyor check',
+'نوع التأريض':'Earthing type','عدد الأقطاب':'Number of rods','طول الـ Counterpoise (m)':'Counterpoise length (m)','المقاومة المقاسة (Ω)':'Measured resistance (Ω)','حد القبول (Ω)':'Acceptance limit (Ω)',
+'نوع العازل':'Insulator type','نوع السلسلة':'String type','عدد السلاسل':'Number of strings','الفازات':'Phases','الـ Hardware والـ Cotter pins مفحوصة':'Hardware and cotter pins checked','العوازل نظيفة وغير مكسورة':'Insulators clean and unbroken','رقم MIR':'MIR number',
+'صافي':'Clear','غائم جزئيا':'Partly cloudy','غائم':'Cloudy','غبار':'Dusty','رياح قوية':'Strong wind','حر شديد':'Extreme heat','مطر':'Rain','ضباب':'Fog',
+'إضافة منا':'Added by us','اختر النشاط':'Choose activity','إغلاق':'Close','+ إضافة نشاط':'+ Add activity','+ إضافة برج':'+ Add tower','حذف البرج':'Remove tower','حذف':'Delete','برج ':'Tower ',
+'تقرير يومي جديد':'New daily report','تعديل التقرير':'Edit report','بيانات التقرير':'Report header','اسم المشروع':'Project name','الطقس':'Weather','درجة الحرارة (°C)':'Temperature (°C)','اسم المهندس':'Engineer name','رقم ملف المهندس':'Engineer file number','اسم المقاول':'Contractor name',
+'رقم البرج':'Tower number','مثال: T-012':'e.g. T-012','لسه مفيش أنشطة فى البرج ده':'No activities in this tower yet','أضف برج ونشاط واحد على الأقل':'Add at least one tower with one activity','اكتب رقم البرج لكل برج':'Enter a number for every tower',
+'اكتب اسم المشروع واسم المهندس ورقم الملف واسم المقاول':'Fill project, engineer name, file number and contractor','الأبراج: ':'Towers: ',' نشاط':' activities','المشروع':'Project','المقاول':'Contractor','رقم الملف':'File number','المهندس':'Engineer','درجة الحرارة':'Temperature',
+'ناقص: ':'Missing: ','حقول الأنشطة المعلّمة "إضافة منا" كتبناها نحن وليست من تصميم كلود.':'Activities marked "Added by us" were written by us, not from Claude.','لا يوجد نشاط اليوم (No Activity Today)':'No activity today',
+'مفيش نشاط. تقدر تسجل ملاحظة بس.':'No activity. You can only add a note.','لا يوجد نشاط اليوم.':'No activity today.','مسودة':'Draft'
+});
+EN_KEYS.length=0; Object.keys(EN_DICT).sort((a,b)=>b.length-a.length).forEach(k=>EN_KEYS.push(k));
 </script><script>// Field definitions. [key, label, type, options, required, when]
 // types: t text, n number, s select, b yes/no, d date, tm time, ta textarea, ms multi
 const Y='نعم/لا';
@@ -242,8 +265,52 @@ const STAGES = {
   ['result','النتيجة','s',['Energized OK','Tripped','Postponed'],1],
   ['notes','ملاحظات','ta',0,0]]}
 };
-const ROLE_STAGES={civil:['P01','P02','P03','P04','P05'],ee:['P06','P07','P08','P09','P10','P11'],pm:[],admin:[]};
+const ROLE_STAGES={civil:['DR'],ee:['DR'],pm:[],admin:[]};
 const ROLE_NAMES={civil:'مهندس مدني',ee:'مهندس كهرباء',pm:'مدير مشروع',admin:'أدمن'};
+</script><script>// Activity list for the report tab. src = reuse a stage's fields. ours = added by us (not in the user's list).
+const ST=['Sand','Silty Sand','Clay','Gravel','Weathered Rock','Hard Rock','Saline/Sabkha','Mixed'];
+const ACTS=[
+ {k:'SPOT',s:'Spot',n:'تحديد مواقع الأبراج (Tower Spotting)',src:'P01'},
+ {k:'BORE',s:'BH',n:'حفر الاستكشاف (Borehole)',f:[
+  ['bh_no','رقم الـ Borehole','t',0,1],['depth','العمق (m)','n',0,1],['method','طريقة الحفر','s',['Rotary','Auger','Percussion'],1],
+  ['soil_type','نوع التربة','s',ST,1],['gw_level','منسوب المياه الجوفية (m)','n',0,0],['spt','قراءات SPT','t',0,0],
+  ['samples','عينات مأخوذة','b',0,0],['lab','أُرسلت للمعمل','b',0,0],['notes','ملاحظات','ta',0,0]]},
+ {k:'ERT',s:'ERT',n:'قياس المقاومة النوعية للتربة (ERT)',f:[
+  ['method','الطريقة','s',['Wenner','Schlumberger'],1],['spacing','المسافة بين الأقطاب (m)','n',0,1],['resistivity','المقاومة النوعية (Ω.m)','n',0,1],
+  ['soil_cond','حالة التربة وقت القياس','s',['Dry','Moist','Wet'],0],['instrument','الجهاز','t',0,1],['calib_valid','معايرة الجهاز سارية','b',0,1],['notes','ملاحظات','ta',0,0]]},
+ {k:'ROAD',s:'Road',n:'طريق الوصول (Access Road)',src:'P03'},
+ {k:'PAD',s:'Pad',n:'منصة البرج (Structure Pad)',f:[
+  ['pad_size','أبعاد المنصة (m)','t',0,1],['level','المنسوب (m)','n',0,1],['material','المادة','s',['Excavated Suitable','Imported Select Fill','Gravel'],0],
+  ['compaction','نسبة الدمك (%)','n',0,0],['drain_ok','الميل والصرف مطابق','b',0,0],['notes','ملاحظات','ta',0,0]]},
+ {k:'EXC',s:'Exc',n:'الحفر (Excavation)',src:'P04',pre:{phase:'Excavation'},ours:1},
+ {k:'AUG',s:'Aug',n:'الحفر بالأوجر (Augering)',f:[
+  ['leg','Leg','s',['A','B','C','D'],1],['diameter','القطر (mm)','n',0,1],['depth','العمق الفعلي (m)','n',0,1],['soil_type','نوع التربة','s',ST,0],
+  ['casing','استخدام Casing','b',0,0],['gw','مياه جوفية','b',0,0],['bottom_clean','تنظيف القاع','b',0,0],['notes','ملاحظات','ta',0,0]]},
+ {k:'STUB',s:'Stub',n:'الـ Stubs والـ Template (Stubs and Template)',f:[
+  ['leg','Leg','s',['A','B','C','D'],1],['template_used','Template مستخدم','b',0,1],['stub_level','منسوب الـ Stub (mm)','n',0,1],
+  ['leg_spacing','المسافة بين الـ Stubs (mm)','n',0,1],['plumb_ok','الرأسية (Verticality) مطابقة','b',0,1],['diag_diff','فرق القطرين (mm)','n',0,0],
+  ['survey_check','مراجعة المساح','b',0,0],['notes','ملاحظات','ta',0,0]]},
+ {k:'GND',s:'Gnd',n:'التأريض (Grounding)',f:[
+  ['earth_type','نوع التأريض','s',['Rod','Counterpoise','Rod + Counterpoise','Chemical'],1],['rods','عدد الأقطاب','n',0,0],['cp_len','طول الـ Counterpoise (m)','n',0,0],
+  ['resist','المقاومة المقاسة (Ω)','n',0,1],['limit','حد القبول (Ω)','n',0,0],['instrument','الجهاز','t',0,0],['result','النتيجة','s',['Pass','Fail','Retest'],1],['notes','ملاحظات','ta',0,0]]},
+ {k:'CONC',s:'Conc',n:'أعمال الخرسانة (Concrete Work)',src:'P04',pre:{phase:'Concrete'}},
+ {k:'BKF',s:'Bkf',n:'الردم (Backfilling)',src:'P04',pre:{phase:'Backfill'},ours:1},
+ {k:'ASM',s:'Asm',n:'تجميع البرج (Tower Assembly)',src:'P05',pre:{stage_today:'Sections Assembly'}},
+ {k:'ERECT',s:'Erect',n:'تركيب البرج (Tower Erection)',src:'P05',pre:{stage_today:'Legs & Body Erection'}},
+ {k:'INS',s:'Ins',n:'تعليق العوازل (Insulators Hanging)',f:[
+  ['ins_type','نوع العازل','s',['Glass Disc','Porcelain Disc','Composite'],1],['string_type','نوع السلسلة','s',['Suspension','Tension','Jumper'],1],
+  ['strings','عدد السلاسل','n',0,1],['phases','الفازات','ms',['A','B','C','OPGW','EW'],0],['hardware_ok','الـ Hardware والـ Cotter pins مفحوصة','b',0,1],
+  ['clean_ok','العوازل نظيفة وغير مكسورة','b',0,1],['mir','رقم MIR','t',0,0],['notes','ملاحظات','ta',0,0]]},
+ {k:'STR',s:'Str',n:'شد الموصلات (Stringing)',src:'P06'},
+ {k:'SAG',s:'Sag',n:'الترخيم (Sagging)',src:'P07',ours:1},
+ {k:'CLIP',s:'Clip',n:'التثبيت (Clipping)',src:'P08',ours:1},
+ {k:'TEST',s:'Test',n:'الاختبارات (Testing)',src:'P09',ours:1},
+ {k:'PRECOM',s:'PreC',n:'ما قبل التشغيل (Pre-commissioning)',src:'P10',ours:1},
+ {k:'ENRG',s:'Enrg',n:'التشغيل بالجهد (Energized)',src:'P11',ours:1}
+];
+const actDef=k=>ACTS.find(a=>a.k===k)||{k,n:k,f:[]};
+const actFields=a=>a.src?STAGES[a.src].f:(a.f||[]);
+const WEATHER=['صافي','غائم جزئيا','غائم','غبار','رياح قوية','حر شديد','مطر','ضباب'];
 </script><script>const SB_URL='https://iaruphtfkudnfrmharfz.supabase.co', SB_KEY='sb_publishable_LnMovLjEwwbkXEooPfVyIg_mN8uhCKQ';
 const VERSION='karim', VERSION_LABEL='نسخة كريم';
 const $=s=>document.querySelector(s);
@@ -351,55 +418,106 @@ function viewReports(){
   const f=state.filter, list=allReports().filter(r=>f==='all'||r.status===f||(f==='mine'&&r.author===me.id));
   const names=Object.fromEntries(state.users.map(u=>[u.id,u.full_name||u.username]));
   $('#main').innerHTML=`<div class="chips">${[['all','الكل'],['mine','تقاريري'],['draft','مسودات'],['submitted','مُرسلة'],['approved','معتمدة'],['rejected','مرفوضة']].map(c=>`<button class="chip ${f===c[0]?'on':''}" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>`+
-  (list.length?list.map(r=>`<div class="card tap" data-id="${r.id}"><div class="row"><b>${esc(STAGES[r.stage].name)}</b>${stBadge(r)}</div><div class="meta">${esc(r.report_date)} · برج ${esc(r.tower_no||'—')} ${r.no_activity?'· لا نشاط':''}</div></div>`).join(''):'<div class="empty">مفيش تقارير هنا.</div>');
+  (list.length?list.map(r=>`<div class="card tap" data-id="${r.id}"><div class="row"><b>${actTitle(r)}</b>${stBadge(r)}</div><div class="meta">${actMeta(r)}</div></div>`).join(''):'<div class="empty">مفيش تقارير هنا.</div>');
   document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{state.filter=b.dataset.f;viewReports()});
   document.querySelectorAll('.card.tap').forEach(c=>c.onclick=()=>viewDetail(c.dataset.id));
 }
-function fieldHTML(f,val){
-  const [k,l,t,o,req]=f; const id='f_'+k, rq=req?' <em>*</em>':''; const v=val;
+function fieldHTML(f,val,pre,ctl){
+  pre=pre||'f_'; const [k,l,t,o,req]=f; const id=pre+k, rq=req?' <em>*</em>':''; const v=val, c=ctl&&ctl.has(k)?' data-ctl="1"':'';
   if(t==='t') return `<label>${l}${rq}</label><input id="${id}" value="${esc(v)}">`;
   if(t==='n') return `<label>${l}${rq}</label><input id="${id}" type="number" step="any" inputmode="decimal" value="${esc(v)}">`;
   if(t==='d') return `<label>${l}${rq}</label><input id="${id}" type="date" value="${esc(v)}">`;
   if(t==='ta') return `<label>${l}${rq}</label><textarea id="${id}" rows="3">${esc(v)}</textarea>`;
-  if(t==='s') return `<label>${l}${rq}</label><select id="${id}"><option value="">—</option>${o.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
-  if(t==='b') return `<label>${l}${rq}</label><select id="${id}"><option value="">—</option><option value="yes" ${v==='yes'?'selected':''}>نعم</option><option value="no" ${v==='no'?'selected':''}>لا</option></select>`;
+  if(t==='s') return `<label>${l}${rq}</label><select id="${id}"${c}><option value="">—</option>${o.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  if(t==='b') return `<label>${l}${rq}</label><select id="${id}"${c}><option value="">—</option><option value="yes" ${v==='yes'?'selected':''}>نعم</option><option value="no" ${v==='no'?'selected':''}>لا</option></select>`;
   if(t==='ms'){const a=v||[];return `<label>${l}${rq}</label><div class="ms" id="${id}">${o.map(x=>`<label class="mc"><input type="checkbox" value="${esc(x)}" ${a.includes(x)?'checked':''}>${esc(x)}</label>`).join('')}</div>`}
 }
-function readField(f){
-  const [k,,t]=f, el=$('#f_'+k); if(!el) return undefined;
+function readField(f,pre){
+  const [k,,t]=f, el=$('#'+(pre||'f_')+k); if(!el) return undefined;
   if(t==='ms') return [...el.querySelectorAll('input:checked')].map(i=>i.value);
   if(t==='n') return el.value===''?'':Number(el.value);
   return el.value;
 }
+const fvis=(f,d)=>!f[5]||f[5][1].includes(d[f[5][0]]);
+const fmiss=(f,d)=>f[4]&&fvis(f,d)&&(d[f[0]]===undefined||d[f[0]]===''||(Array.isArray(d[f[0]])&&!d[f[0]].length));
+function blankDR(){return {id:crypto.randomUUID(),report_date:new Date().toISOString().slice(0,10),stage:'DR',tower_no:'',no_activity:false,status:'draft',
+  data:{v:2,header:{project:LS.get('dr-project',''),weather:'',temp:'',eng_name:me.full_name||me.username,eng_file:LS.get('dr-efile',''),contractor:LS.get('dr-contractor','')},towers:[{no:'',acts:[]}]}}}
 function viewForm(existing){
-  const allowed=ROLE_STAGES[me.role]; const r=existing||{id:crypto.randomUUID(),report_date:new Date().toISOString().slice(0,10),stage:allowed[0],tower_no:'',no_activity:false,data:{},status:'draft'};
-  const sv=r.stage;
-  $('#main').innerHTML=`<div class="card"><h2>${existing?'تعديل تقرير':'تقرير جديد'}</h2>
-  <label>المرحلة</label><select id="stage">${allowed.map(s=>`<option value="${s}" ${s===sv?'selected':''}>${s} · ${STAGES[s].name}${STAGES[s].ours?'':''}</option>`).join('')}</select>
-  <label>التاريخ</label><input id="rdate" type="date" value="${r.report_date}">
-  <label>رقم البرج</label><input id="tw" list="tl" value="${esc(r.tower_no)}" placeholder="مثال: T-012"><datalist id="tl">${state.towers.map(t=>`<option value="${esc(t.tower_no)}">`).join('')}</datalist>
-  <label class="mc big"><input type="checkbox" id="noact" ${r.no_activity?'checked':''}>لا يوجد نشاط اليوم (No Activity Today)</label>
-  <div id="flds"></div>
-  <div id="ferr" class="err"></div>
-  <button class="btn" id="bs">حفظ كمسودة</button><button class="btn blue" id="bsub">حفظ وإرسال للمدير</button>${existing?'<button class="btn ghost" id="bx">إلغاء</button>':''}</div>`;
-  const draw=()=>{const s=$('#stage').value; const data=Object.assign({},r.data);
-    const cur=()=>{const o={};STAGES[s].f.forEach(f=>{const v=readField(f);if(v!==undefined)o[f[0]]=v});return o};
-    const paint=()=>{const d=Object.assign({},data,cur()); Object.assign(data,d);
-      $('#flds').innerHTML=($('#noact').checked?'<div class="hint">مفيش نشاط. تقدر تسجل ملاحظة بس.</div>':'')+STAGES[s].f.filter(f=>!($('#noact').checked&&f[0]!=='notes')).filter(f=>!f[5]||f[5][1].includes(data[f[5][0]])).map(f=>fieldHTML(f,data[f[0]])).join('');
-      STAGES[s].f.forEach(f=>{const el=$('#f_'+f[0]); if(el&&STAGES[s].f.some(g=>g[5]&&g[5][0]===f[0])) el.onchange=paint});};
-    $('#noact').onchange=paint; paint(); return ()=>({...data,...cur()});};
-  let getData=draw(); $('#stage').onchange=()=>{r.data={};$('#flds').innerHTML='';getData=draw()};
-  const save=async status=>{
-    const stage=$('#stage').value, na=$('#noact').checked; const data=getData();
-    if(!$('#tw').value.trim()&&!na){$('#ferr').textContent='اكتب رقم البرج';return}
-    if(status==='submitted'&&!na){ const miss=STAGES[stage].f.filter(f=>f[4]&&(!f[5]||f[5][1].includes(data[f[5][0]]))&&(data[f[0]]===undefined||data[f[0]]===''||(Array.isArray(data[f[0]])&&!data[f[0]].length))); if(miss.length){$('#ferr').textContent='ناقص: '+miss.map(f=>f[1]).join('، ');return} }
-    const row={id:r.id,report_no:r.report_no||null,report_date:$('#rdate').value,author:r.author||me.id,stage,tower_no:$('#tw').value.trim(),no_activity:na,data:na?{notes:data.notes||''}:data,status,app_version:VERSION,updated_at:new Date().toISOString()};
+  const r=existing?JSON.parse(JSON.stringify(existing)):blankDR(); const D=r.data; D.header=D.header||{}; D.towers=D.towers&&D.towers.length?D.towers:[{no:'',acts:[]}];
+  let picker=null; const P=(i,j)=>`t${i}a${j}_`;
+  const collect=()=>{ const h=D.header; ['project','weather','temp','eng_name','eng_file','contractor'].forEach(k=>{const e=$('#h_'+k); if(e) h[k]=e.value});
+    if($('#rdate')) r.report_date=$('#rdate').value; if($('#noact')) r.no_activity=$('#noact').checked;
+    D.towers.forEach((t,i)=>{const e=$('#tn'+i); if(e) t.no=e.value; t.acts.forEach((a,j)=>{actFields(actDef(a.k)).forEach(f=>{const v=readField(f,P(i,j)); if(v!==undefined) a.d[f[0]]=v})})}); };
+  const draw=()=>{ const h=D.header, na=r.no_activity;
+    const towersHTML=D.towers.map((t,i)=>`<div class="card"><div class="row"><b>برج ${i+1}</b><button type="button" class="btn small ghost" data-rt="${i}">حذف البرج</button></div>
+      <label>رقم البرج <em>*</em></label><input id="tn${i}" list="tl" value="${esc(t.no)}" placeholder="مثال: T-012">
+      ${t.acts.length?t.acts.map((a,j)=>{const d=actDef(a.k), fl=actFields(d), ctl=new Set(fl.filter(g=>g[5]).map(g=>g[5][0]));
+        return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}<button type="button" class="btn small ghost" data-ra="${i}.${j}">حذف</button></div>${fl.filter(f=>fvis(f,a.d)).map(f=>fieldHTML(f,a.d[f[0]],P(i,j),ctl)).join('')}</div>`}).join(''):'<div class="hint">لسه مفيش أنشطة فى البرج ده</div>'}
+      <button type="button" class="btn blue" data-aa="${i}">+ إضافة نشاط</button></div>`).join('');
+    $('#main').innerHTML=`<div class="card"><h2>${existing?'تعديل التقرير':'تقرير يومي جديد'}</h2>
+    <label>اسم المشروع <em>*</em></label><input id="h_project" value="${esc(h.project)}">
+    <label>التاريخ</label><input id="rdate" type="date" value="${esc(r.report_date)}">
+    <label>الطقس</label><select id="h_weather"><option value="">—</option>${WEATHER.map(w=>`<option ${w===h.weather?'selected':''}>${w}</option>`).join('')}</select>
+    <label>درجة الحرارة (°C)</label><input id="h_temp" type="number" inputmode="decimal" value="${esc(h.temp)}">
+    <label>اسم المهندس <em>*</em></label><input id="h_eng_name" value="${esc(h.eng_name)}">
+    <label>رقم ملف المهندس <em>*</em></label><input id="h_eng_file" value="${esc(h.eng_file)}">
+    <label>اسم المقاول <em>*</em></label><input id="h_contractor" value="${esc(h.contractor)}">
+    <label class="mc big"><input type="checkbox" id="noact" ${na?'checked':''}>لا يوجد نشاط اليوم (No Activity Today)</label></div>`+
+    (na?'':towersHTML+`<datalist id="tl">${state.towers.map(t=>`<option value="${esc(t.tower_no)}">`).join('')}</datalist><button type="button" class="btn ghost" data-at="1">+ إضافة برج</button>`)+
+    `<div class="card"><div id="ferr" class="err"></div><button class="btn" id="bs">حفظ كمسودة</button><button class="btn blue" id="bsub">حفظ وإرسال للمدير</button>${existing?'<button class="btn ghost" id="bx">إلغاء</button>':''}</div>`+
+    (picker!==null?`<div class="ov"><div class="sheet"><div class="row"><b>اختر النشاط</b><button type="button" class="btn small ghost" id="pc">إغلاق</button></div>${ACTS.map(a=>`<button type="button" class="pk" data-k="${a.k}"><span>${a.n}</span>${a.ours?'<span class="b amber">إضافة منا</span>':''}</button>`).join('')}</div></div>`:'');
+  };
+  const save=async status=>{ collect(); const h=D.header, na=r.no_activity; const err=m=>{$('#ferr').textContent=tr(m)};
+    D.towers=D.towers.filter(t=>t.no.trim()||t.acts.length); if(!D.towers.length&&!na) D.towers=[{no:'',acts:[]}];
+    if(!na){ if(!D.towers.some(t=>t.no.trim()&&t.acts.length)) return err('أضف برج ونشاط واحد على الأقل'); if(D.towers.some(t=>!t.no.trim())) return err('اكتب رقم البرج لكل برج'); }
+    if(status==='submitted'){
+      if(!h.project.trim()||!h.eng_name.trim()||!h.eng_file.trim()||!h.contractor.trim()) return err('اكتب اسم المشروع واسم المهندس ورقم الملف واسم المقاول');
+      if(!na){ const miss=[]; D.towers.forEach(t=>t.acts.forEach(a=>actFields(actDef(a.k)).forEach(f=>{if(fmiss(f,a.d)) miss.push(t.no+': '+f[1])}))); if(miss.length) return err('ناقص: '+miss.slice(0,4).join('، ')+(miss.length>4?' ...':'')); }
+    }
+    LS.set('dr-project',h.project); LS.set('dr-efile',h.eng_file); LS.set('dr-contractor',h.contractor);
+    const nos=D.towers.map(t=>t.no.trim()).filter(Boolean);
+    const row={id:r.id,report_no:r.report_no||null,report_date:r.report_date,author:r.author||me.id,stage:'DR',tower_no:nos.join(', ')||null,no_activity:na,data:D,status,app_version:VERSION,updated_at:new Date().toISOString()};
     const ob=outbox().filter(x=>x.id!==row.id); ob.push(row); LS.set('dr-outbox',ob);
     state.tab='reports'; shell(); await syncOutbox(); render();
     toast(online()?'تم الحفظ':'اتحفظ على الجهاز، هيترفع مع أول نت');};
-  $('#bs').onclick=()=>save('draft'); $('#bsub').onclick=()=>save('submitted'); if(existing) $('#bx').onclick=()=>viewDetail(r.id);
+  draw();
+  const M=$('#main');
+  M.onchange=e=>{ if(e.target.id==='noact'||e.target.dataset.ctl){collect();draw()} };
+  M.onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.id==='bs') return save('draft'); if(b.id==='bsub') return save('submitted'); if(b.id==='bx') return viewDetail(r.id);
+    collect();
+    if(b.dataset.at){D.towers.push({no:'',acts:[]})}
+    else if(b.dataset.rt!==undefined){ if(!confirm(tr('حذف البرج؟'))) return; D.towers.splice(+b.dataset.rt,1); if(!D.towers.length) D.towers.push({no:'',acts:[]}) }
+    else if(b.dataset.ra){const [i,j]=b.dataset.ra.split('.').map(Number); D.towers[i].acts.splice(j,1)}
+    else if(b.dataset.aa!==undefined){picker=+b.dataset.aa}
+    else if(b.id==='pc'){picker=null}
+    else if(b.dataset.k){const d=actDef(b.dataset.k); D.towers[picker].acts.push({k:d.k,d:Object.assign({},d.pre||{})}); picker=null}
+    else return;
+    draw(); };
 }
+const actTitle=r=>r.stage==='DR'?esc((r.data.header||{}).project||'—'):esc(STAGES[r.stage].name);
+const actMeta=r=>r.stage==='DR'?`${esc(r.report_date)} · ${(r.data.towers||[]).length?'الأبراج: '+esc(r.tower_no||'—'):''} · ${(r.data.towers||[]).reduce((n,t)=>n+t.acts.length,0)} نشاط ${r.no_activity?'· لا نشاط':''}`:`${esc(r.report_date)} · برج ${esc(r.tower_no||'—')} ${r.no_activity?'· لا نشاط':''}`;
 function viewDetail(id){
+  const r=allReports().find(x=>x.id===id); if(!r) return viewReports(); if(r.stage!=='DR') return viewDetailOld(id);
+  const H=r.data.header||{}, author=state.users.find(u=>u.id===r.author), mine=r.author===me.id;
+  const canEdit=mine&&['draft','rejected'].includes(r.status)&&ROLE_STAGES[me.role].length, canReview=me.role==='pm'&&r.status==='submitted'&&!r._pending;
+  const kvrows=(fl,d)=>fl.filter(f=>d[f[0]]!==undefined&&d[f[0]]!==''&&!(Array.isArray(d[f[0]])&&!d[f[0]].length)).map(f=>{let v=d[f[0]];if(f[2]==='b')v=v==='yes'?'نعم':'لا';if(Array.isArray(v))v=v.join('، ');return `<tr><td>${esc(f[1])}</td><td ${['t','ta','n','d'].includes(f[2])?'data-nt':''}>${esc(v)}</td></tr>`}).join('');
+  const hdr=[['المشروع',H.project,1],['الطقس',H.weather],['درجة الحرارة',H.temp],['المهندس',H.eng_name,1],['رقم الملف',H.eng_file,1],['المقاول',H.contractor,1]].filter(x=>x[1]!==undefined&&x[1]!=='').map(x=>`<tr><td>${x[0]}</td><td ${x[2]?'data-nt':''}>${esc(x[1])}</td></tr>`).join('');
+  $('#main').innerHTML=`<div class="card"><div class="row"><h2>${esc(H.project||'—')}</h2>${stBadge(r)}</div><div class="meta">${esc(r.report_date)}${author?' · <span data-nt>'+esc(author.full_name||author.username)+'</span>':''}</div>
+  <table class="kv"><tr><td>التاريخ</td><td>${esc(r.report_date)}</td></tr>${hdr}</table>${r.no_activity?'<p>لا يوجد نشاط اليوم.</p>':''}</div>`+
+  (r.data.towers||[]).filter(t=>t.acts.length).map(t=>`<div class="card"><h2>برج <span data-nt>${esc(t.no)}</span></h2>${t.acts.map(a=>{const d=actDef(a.k);return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}</div><table class="kv">${kvrows(actFields(d),a.d)}</table></div>`}).join('')}</div>`).join('')+
+  `<div class="card">${r.review_comment?`<div class="note">تعليق المدير: <span data-nt>${esc(r.review_comment)}</span></div>`:''}
+  ${canEdit?'<button class="btn" id="ed">تعديل</button>':''}
+  ${canReview?'<label>تعليق (إلزامي عند الرفض)</label><textarea id="rc" rows="2"></textarea><button class="btn green" id="ap">اعتماد</button><button class="btn red" id="rj">رفض</button>':''}
+  <button class="btn ghost" id="bk">رجوع</button></div>`;
+  $('#bk').onclick=()=>{state.tab='reports';render()};
+  if(canEdit) $('#ed').onclick=()=>{state.tab='new';shell();viewForm(r)};
+  const review=async st=>{ const c=$('#rc').value.trim(); if(st==='rejected'&&!c) return toast('اكتب سبب الرفض');
+    const {error}=await sb.from('reports').update({status:st,review_comment:c||null,reviewed_by:me.id,updated_at:new Date().toISOString()}).eq('id',r.id);
+    if(error) return toast(error.message); await loadAll(); state.tab='reports'; render(); toast(st==='approved'?'تم الاعتماد':'تم الرفض');};
+  if(canReview){$('#ap').onclick=()=>review('approved');$('#rj').onclick=()=>review('rejected')}
+}
+function viewDetailOld(id){
   const r=allReports().find(x=>x.id===id); if(!r) return viewReports(); const S=STAGES[r.stage];
   const author=state.users.find(u=>u.id===r.author); 
   const rows=S.f.filter(f=>r.data&&r.data[f[0]]!==undefined&&r.data[f[0]]!==''&&!(Array.isArray(r.data[f[0]])&&!r.data[f[0]].length)).map(f=>{let v=r.data[f[0]];if(f[2]==='b')v=v==='yes'?'نعم':'لا';if(Array.isArray(v))v=v.join('، ');return `<tr><td>${esc(f[1])}</td><td ${['t','ta','n','d'].includes(f[2])?'data-nt':''}>${esc(v)}</td></tr>`}).join('');
@@ -420,7 +538,7 @@ function viewDetail(id){
 }
 function viewTowers(){
   const isA=me.role==='admin';
-  const stat=t=>{const rs=allReports().filter(r=>r.tower_no===t.tower_no&&r.status==='approved'&&!r.no_activity);return [...new Set(rs.map(r=>r.stage))].sort().join(' ')};
+  const stat=t=>{const s=new Set(),L=new Set(); allReports().filter(r=>r.status==='approved'&&!r.no_activity).forEach(r=>{ if(r.stage==='DR'){(r.data.towers||[]).forEach(x=>{if(x.no===t.tower_no)x.acts.forEach(q=>s.add(q.k))})} else if(r.tower_no===t.tower_no) L.add(r.stage)}); return [...ACTS.filter(a=>s.has(a.k)).map(a=>a.s),...[...L].sort()].join(' ')};
   $('#main').innerHTML=(isA?`<div class="card"><h2>إضافة أبراج</h2><label>رقم برج في كل سطر (ممكن: رقم، نوع، أساس)</label><textarea id="tl" rows="4" placeholder="T-001, Suspension, Pad&Chimney"></textarea><button class="btn" id="ta">إضافة</button></div>`:'')+
   `<div class="card"><h2>سجل الأبراج (${state.towers.length})</h2>`+(state.towers.length?`<table class="kv">${state.towers.map(t=>`<tr><td>${esc(t.tower_no)}<br><small>${esc(t.tower_type||'')} ${esc(t.foundation_type||'')}</small></td><td><small>${stat(t)||'—'}</small></td></tr>`).join('')}</table><p class="hint">العمود التاني: المراحل المعتمدة لكل برج.</p>`:'<div class="empty">لسه مفيش أبراج.</div>')+'</div>';
   if(isA) $('#ta').onclick=async()=>{const rows=$('#tl').value.split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(a=>a[0]).map(a=>({tower_no:a[0],tower_type:a[1]||null,foundation_type:a[2]||null}));
@@ -445,7 +563,7 @@ function viewAdmin(){
 function viewMe(){
   $('#main').innerHTML=`<div class="card"><h2 data-nt>${esc(me.full_name||me.username)}</h2><div class="meta">@${esc(me.username)} · ${ROLE_NAMES[me.role]}</div>
   <button class="btn" id="cp">تغيير كلمة المرور</button><button class="btn ghost" id="sy">مزامنة الآن</button><button class="btn red" id="lo">خروج</button>
-  <p class="hint">${VERSION_LABEL} · المراحل P06 إلى P11 حقولها من وضعنا وليست من تصميم كلود.</p></div>`;
+  <p class="hint">${VERSION_LABEL} · حقول الأنشطة المعلّمة "إضافة منا" كتبناها نحن وليست من تصميم كلود.</p></div>`;
   $('#cp').onclick=()=>changePwScreen(false); $('#sy').onclick=async()=>{await syncOutbox();await loadAll();render();toast('تمت المزامنة')};
   $('#lo').onclick=async()=>{ if(outbox().length&&!confirm(tr('فيه تقارير لم تُرفع وهتضيع لو خرجت. تكمل؟'))) return; localStorage.removeItem('dr-outbox');localStorage.removeItem('dr-cache');localStorage.removeItem('dr-me'); await sb.auth.signOut(); loginScreen();};
 }
