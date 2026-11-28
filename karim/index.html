@@ -22,6 +22,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #c9d2dc;border-ra
 .act{border:1px solid #dde4ec;border-radius:12px;padding:10px;margin-top:12px;background:#fafcff}
 .ov{position:fixed;inset:0;background:#0008;z-index:30;display:flex;align-items:flex-end}.sheet{background:#fff;width:100%;max-height:82vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px;max-width:640px;margin:auto}
 .pk{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:start;padding:13px 6px;border:0;border-bottom:1px solid #eef1f5;background:none;font:inherit;color:inherit}
+.tg{font-weight:400;font-size:11px;color:#6b7a8a}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script>const EN_DICT={
 'نسخة كريم':'Karim version','التقرير اليومي':'Daily Report','خطوط النقل 380kV':'380kV Transmission Lines',
@@ -56,20 +57,20 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #c9d2dc;border-ra
 'تاريخ الانتهاء':'Expiry date','حالة الأرض':'Land status','سبب التعطيل':'Blocking reason','إجراء المتابعة':'Follow-up action','المقطع / البرج المخدوم':'Segment / tower served','الطول المنفذ (m)':'Length done (m)','العرض (m)':'Width (m)',
 'حالة السطح':'Surface condition','صالح لـ':'Suitable for','الطريق جاهز':'Road ready','قيود':'Restrictions','الطول الفعلي (m)':'Actual length (m)','العرض الفعلي (m)':'Actual width (m)','العمق الفعلي (m)':'Actual depth (m)',
 'نوع التربة':'Soil type','مطابق للـ Geotech':'Matches geotech','مياه جوفية':'Groundwater','الدعم':'Support','فحص التربة':'Bearing check','حواجز السلامة':'Safety fence','MIR الحديد':'Rebar MIR','رقم الـ Heat':'Heat number',
-'الغطاء الفعلي (mm)':'Actual cover (mm)','طن الحديد':'Rebar tonnage','منسوب الـ Stub (mm)':'Stub level (mm)','مسافة بين الـ Stubs (mm)':'Spacing between stubs (mm)','Earthing مدفون':'Earthing embedded','محطة الخرسانة':'Concrete plant',
+'الغطاء الفعلي (mm)':'Actual cover (mm)','طن الحديد':'Rebar tonnage','منسوب الـ Stub (mm)':'Stub level (mm)','مسافة بين الـ Stubs (mm)':'Spacing between stubs (mm)','Grounding مدفون':'Grounding embedded','محطة الخرسانة':'Concrete plant',
 'الرتبة (Grade)':'Grade','الحجم الفعلي (m³)':'Actual volume (m³)','عدد الـ Trucks':'Number of trucks','حرارة الخرسانة (°C)':'Concrete temperature (°C)','رقم مجموعة المكعبات':'Cube set number','طريقة المعالجة':'Curing method',
 'مادة الردم':'Backfill material','عدد الطبقات':'Number of layers','نسبة الدمك (%)':'Compaction (%)','مقاومة الأرضي (Ω)':'Earth resistance (Ω)','IR قبول الأساس':'Foundation acceptance IR',
 'مرحلة اليوم':'Stage today','طريقة التركيب':'Erection method','رقم Lifting Plan':'Lifting plan number','فحص الونش ساري':'Crane inspection valid','نسبة تركيب الأعضاء (%)':'Members erected (%)','طن مركّب اليوم':'Tons erected today',
 'Bolts مشدودة بالـ Torque':'Bolts torqued','مقاومة الأرضي للأساس (Ω)':'Footing resistance (Ω)','لوحات الفازات مركّبة':'Phase plates installed','Punch items مفتوحة':'Open punch items','Handover للـ Stringing':'Handover to stringing',
 'القطاع (من برج إلى برج)':'Section (tower to tower)','الموصل / الفاز':'Conductor / phase','الطريقة':'Method','أرقام الـ Drums':'Drum numbers','الطول المشدود (m)':'Length strung (m)','أقصى شد (kN)':'Max tension (kN)',
-'حماية التقاطعات منفذة':'Crossing protection done','Earthing للموصل/الحبل مطبق':'Conductor/rope earthing applied','اللاسلكي شغال بين المواقع':'Radios working between sites','سرعة الرياح (m/s)':'Wind speed (m/s)','تلف في الموصل':'Conductor damage',
+'حماية التقاطعات منفذة':'Crossing protection done','Grounding للموصل/الحبل مطبق':'Conductor/rope grounding applied','اللاسلكي شغال بين المواقع':'Radios working between sites','سرعة الرياح (m/s)':'Wind speed (m/s)','تلف في الموصل':'Conductor damage',
 'استلام الأبراج (Readiness) تم':'Tower readiness accepted','رقم تصريح العمل':'Work permit number','القطاع (Dead-end إلى Dead-end)':'Section (dead-end to dead-end)','الـ Ruling Span (m)':'Ruling span (m)','حرارة الموصل (°C)':'Conductor temperature (°C)',
 'Sag التصميم (m)':'Design sag (m)','Sag المقاس (m)':'Measured sag (m)','طريقة القياس':'Measuring method','نوع الـ Clamp':'Clamp type','الفازات المنفذة':'Phases done','عدد Spacers/Dampers المركبة':'Spacers/dampers installed',
 'Jumpers مركبة':'Jumpers installed','Torque مفحوص':'Torque checked','الـ Clearances مطابقة':'Clearances compliant','رقم IR':'IR number','نوع الاختبار':'Test type','البرج / القطاع':'Tower / section','القيمة المقاسة':'Measured value',
-'الوحدة':'Unit','حد القبول (من الـ Spec)':'Acceptance limit (from spec)','حضور الاستشاري/العميل':'Consultant/client witness','رقم التقرير':'Report number','Line Patrol نهائي تم':'Final line patrol done','Earthing مطابق':'Earthing compliant',
+'الوحدة':'Unit','حد القبول (من الـ Spec)':'Acceptance limit (from spec)','حضور الاستشاري/العميل':'Consultant/client witness','رقم التقرير':'Report number','Line Patrol نهائي تم':'Final line patrol done','Grounding مطابق':'Grounding compliant',
 'Clearances مطابقة':'Clearances compliant','كل الاختبارات مكتملة ومقبولة':'All tests complete and accepted','إعدادات الحماية منسقة مع المحطتين':'Protection settings coordinated with both stations','Bays جاهزة في المحطتين':'Bays ready at both stations',
 'رقم IR ما قبل التشغيل':'Pre-commissioning IR number','رقم تصريح التشغيل / Outage':'Energization / outage permit number','الخطوة':'Step','الجهد (kV)':'Voltage (kV)','تأكيد المحطتين':'Both stations confirmed',
-'Hold Point معتمد (PM)':'Hold point approved (PM)','مدة الشحن بدون حمل (hr)':'No-load charging duration (hr)','ملاحظات غير طبيعية (Corona/صوت/Trip)':'Abnormal observations (corona/noise/trip)','المراحل':'Stages'
+'شهادة Clearance من ممثل الشركة مستلمة':'Clearance certificate from company representative received','مدة الشحن بدون حمل (hr)':'No-load charging duration (hr)','ملاحظات غير طبيعية (Corona/صوت/Trip)':'Abnormal observations (corona/noise/trip)','المراحل':'Stages'
 };
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 let LANG=localStorage.getItem('dr-lang')||'ar';
@@ -102,7 +103,7 @@ function initLang(){
 'أبعاد المنصة (m)':'Pad dimensions (m)','المنسوب (m)':'Level (m)','المادة':'Material','نسبة الدمك (%)':'Compaction (%)','الميل والصرف مطابق':'Slope and drainage compliant',
 'القطر (mm)':'Diameter (mm)','العمق الفعلي (m)':'Actual depth (m)','استخدام Casing':'Casing used','مياه جوفية':'Groundwater','تنظيف القاع':'Bottom cleaned',
 'Template مستخدم':'Template used','منسوب الـ Stub (mm)':'Stub level (mm)','المسافة بين الـ Stubs (mm)':'Stub spacing (mm)','الرأسية (Verticality) مطابقة':'Verticality compliant','فرق القطرين (mm)':'Diagonal difference (mm)','مراجعة المساح':'Surveyor check',
-'نوع التأريض':'Earthing type','عدد الأقطاب':'Number of rods','طول الـ Counterpoise (m)':'Counterpoise length (m)','المقاومة المقاسة (Ω)':'Measured resistance (Ω)','حد القبول (Ω)':'Acceptance limit (Ω)',
+'نوع التأريض':'Grounding type','عدد الأقطاب':'Number of rods','طول الـ Counterpoise (m)':'Counterpoise length (m)','المقاومة المقاسة (Ω)':'Measured resistance (Ω)','حد القبول (Ω)':'Acceptance limit (Ω)',
 'نوع العازل':'Insulator type','نوع السلسلة':'String type','عدد السلاسل':'Number of strings','الفازات':'Phases','الـ Hardware والـ Cotter pins مفحوصة':'Hardware and cotter pins checked','العوازل نظيفة وغير مكسورة':'Insulators clean and unbroken','رقم MIR':'MIR number',
 'صافي':'Clear','غائم جزئيا':'Partly cloudy','غائم':'Cloudy','غبار':'Dusty','رياح قوية':'Strong wind','حر شديد':'Extreme heat','مطر':'Rain','ضباب':'Fog',
 'إضافة منا':'Added by us','اختر النشاط':'Choose activity','إغلاق':'Close','+ إضافة نشاط':'+ Add activity','+ إضافة برج':'+ Add tower','حذف البرج':'Remove tower','حذف':'Delete','برج ':'Tower ',
@@ -112,6 +113,11 @@ function initLang(){
 'ناقص: ':'Missing: ','حقول الأنشطة المعلّمة "إضافة منا" كتبناها نحن وليست من تصميم كلود.':'Activities marked "Added by us" were written by us, not from Claude.','لا يوجد نشاط اليوم (No Activity Today)':'No activity today',
 'مفيش نشاط. تقدر تسجل ملاحظة بس.':'No activity. You can only add a note.','لا يوجد نشاط اليوم.':'No activity today.','مسودة':'Draft'
 });
+EN_KEYS.length=0; Object.keys(EN_DICT).sort((a,b)=>b.length-a.length).forEach(k=>EN_KEYS.push(k));
+Object.assign(EN_DICT,{'اختبار الـ Uplift للأساس الأولي (Prototype Uplift Test)':'Prototype Uplift Test','حديد التسليح (Rebar)':'Rebar','نوع الأساس (Foundation Type)':'Foundation Type','نوع الأساس: ':'Foundation type: ','نوع الأساس':'Foundation type',
+'نوع البرج للاختبار':'Tower type under test','رقم/اسم الأساس المختبر':'Foundation tested (number/name)','أقصى Uplift تصميمي (kN)':'Design max uplift (kN)','حمل الاختبار عند 150% (kN)':'Test load at 150% (kN)','الاختبار بخطوات 10%':'Tested in 10% steps',
+'الإزاحة عند 150% (mm) - الحد 20 مم':'Displacement at 150% (mm), limit 20 mm','حضور اتنين من ممثلي الشركة':'Two company representatives present','أسماء الحضور':'Names of attendees','الاختبار مقبول قبل صب أي أساس من النوع ده':'Test accepted before any foundation of this type is poured',
+'شهادة Clearance من ممثل الشركة مستلمة':'Clearance certificate from company representative received','وسم [PTS] = مؤكد من نص PTS 25CO328 حسب مراجعة هشام، وبدون وسم = من وضعنا. ':'Tag [PTS] = confirmed in PTS 25CO328 per Hisham\'s review; no tag = written by us. ','حقول الأنشطة المعلّمة':'Fields of activities marked'});
 EN_KEYS.length=0; Object.keys(EN_DICT).sort((a,b)=>b.length-a.length).forEach(k=>EN_KEYS.push(k));
 </script><script>// Field definitions. [key, label, type, options, required, when]
 // types: t text, n number, s select, b yes/no, d date, tm time, ta textarea, ms multi
@@ -162,7 +168,7 @@ const STAGES = {
   ['rebar_tonnage','طن الحديد','n',0,1,['phase',['Rebar & Stub']]],
   ['stub_level','منسوب الـ Stub (mm)','n',0,1,['phase',['Rebar & Stub']]],
   ['leg_spacing','مسافة بين الـ Stubs (mm)','n',0,1,['phase',['Rebar & Stub']]],
-  ['earthing_embedded','Earthing مدفون','b',0,1,['phase',['Rebar & Stub']]],
+  ['earthing_embedded','Grounding مدفون','b',0,1,['phase',['Rebar & Stub']]],
   ['prepour_ir_status','Pre-pour IR','s',['Pending','Approved','Approved with Comments','Rejected'],1,['phase',['Rebar & Stub']]],
   // Concrete
   ['plant','محطة الخرسانة','t',0,1,['phase',['Concrete']]],
@@ -203,7 +209,7 @@ const STAGES = {
   ['length_strung','الطول المشدود (m)','n',0,1],
   ['max_tension','أقصى شد (kN)','n',0,0],
   ['crossing_protection','حماية التقاطعات منفذة','b',0,1],
-  ['grounding_ok','Earthing للموصل/الحبل مطبق','b',0,1],
+  ['grounding_ok','Grounding للموصل/الحبل مطبق','b',0,1],
   ['comms_ok','اللاسلكي شغال بين المواقع','b',0,1],
   ['wind_speed','سرعة الرياح (m/s)','n',0,0],
   ['damage','تلف في الموصل','b',0,1],
@@ -246,7 +252,7 @@ const STAGES = {
  P10:{name:'ما قبل التشغيل والتشغيل التجريبي',ours:1,f:[
   ['line_patrol','Line Patrol نهائي تم','b',0,1],
   ['punch_open','Punch items مفتوحة','n',0,1],
-  ['earthing_ok','Earthing مطابق','b',0,1],
+  ['earthing_ok','Grounding مطابق','b',0,1],
   ['clearances_ok','Clearances مطابقة','b',0,1],
   ['tests_complete','كل الاختبارات مكتملة ومقبولة','b',0,1],
   ['protection_ok','إعدادات الحماية منسقة مع المحطتين','b',0,1],
@@ -259,7 +265,7 @@ const STAGES = {
   ['step','الخطوة','s',['Line Charging from End A','Line Charging from End B','Load Pickup'],1],
   ['voltage_kv','الجهد (kV)','n',0,1],
   ['both_ends','تأكيد المحطتين','b',0,1],
-  ['hold_point','Hold Point معتمد (PM)','b',0,1],
+  ['hold_point','شهادة Clearance من ممثل الشركة مستلمة','b',0,1,0,'PTS p141'],
   ['charge_hours','مدة الشحن بدون حمل (hr)','n',0,0],
   ['abnormal','ملاحظات غير طبيعية (Corona/صوت/Trip)','b',0,1],
   ['result','النتيجة','s',['Energized OK','Tripped','Postponed'],1],
@@ -269,6 +275,8 @@ const ROLE_STAGES={civil:['DR'],ee:['DR'],pm:[],admin:[]};
 const ROLE_NAMES={civil:'مهندس مدني',ee:'مهندس كهرباء',pm:'مدير مشروع',admin:'أدمن'};
 </script><script>// Activity list for the report tab. src = reuse a stage's fields. ours = added by us (not in the user's list).
 const ST=['Sand','Silty Sand','Clay','Gravel','Weathered Rock','Hard Rock','Saline/Sabkha','Mixed'];
+const FOUND=['Drilled Pier','Spread','Rock Anchor','Rock Pier','Driven Pile'];
+const P4=(ph,extra)=>{const L=STAGES.P04.f; return [L.find(f=>f[0]==='leg'),...L.filter(f=>f[5]&&f[5][1][0]===ph).map(f=>f.slice(0,5)),...(extra||[]),L.find(f=>f[0]==='notes')]};
 const ACTS=[
  {k:'SPOT',s:'Spot',n:'تحديد مواقع الأبراج (Tower Spotting)',src:'P01'},
  {k:'BORE',s:'BH',n:'حفر الاستكشاف (Borehole)',f:[
@@ -282,7 +290,14 @@ const ACTS=[
  {k:'PAD',s:'Pad',n:'منصة البرج (Structure Pad)',f:[
   ['pad_size','أبعاد المنصة (m)','t',0,1],['level','المنسوب (m)','n',0,1],['material','المادة','s',['Excavated Suitable','Imported Select Fill','Gravel'],0],
   ['compaction','نسبة الدمك (%)','n',0,0],['drain_ok','الميل والصرف مطابق','b',0,0],['notes','ملاحظات','ta',0,0]]},
- {k:'EXC',s:'Exc',n:'الحفر (Excavation)',src:'P04',pre:{phase:'Excavation'},ours:1},
+ {k:'PTEST',s:'PTS-Uplift',n:'اختبار الـ Uplift للأساس الأولي (Prototype Uplift Test)',tag:'PTS p111-114',f:[
+  ['proto_type','نوع البرج للاختبار','s',['Tangent','Heavy Angle'],1,0,'PTS p111-114'],['found_type','نوع الأساس','s',FOUND,1,0,'PTS p109'],
+  ['proto_ref','رقم/اسم الأساس المختبر','t',0,1],['max_uplift','أقصى Uplift تصميمي (kN)','n',0,1],
+  ['test_load','حمل الاختبار عند 150% (kN)','n',0,1,0,'PTS p111-114'],['steps_10','الاختبار بخطوات 10%','b',0,1,0,'PTS p111-114'],
+  ['disp_150','الإزاحة عند 150% (mm) - الحد 20 مم','n',0,1,0,'PTS p111-114'],['witness2','حضور اتنين من ممثلي الشركة','b',0,1,0,'PTS p111-114'],
+  ['witness_names','أسماء الحضور','t',0,0],['result','النتيجة','s',['Accepted','Rejected','Retest'],1],
+  ['accepted_before_pour','الاختبار مقبول قبل صب أي أساس من النوع ده','b',0,1,0,'PTS p111-114'],['notes','ملاحظات','ta',0,0]]},
+ {k:'EXC',s:'Exc',n:'الحفر (Excavation)',ours:1,f:P4('Excavation')},
  {k:'AUG',s:'Aug',n:'الحفر بالأوجر (Augering)',f:[
   ['leg','Leg','s',['A','B','C','D'],1],['diameter','القطر (mm)','n',0,1],['depth','العمق الفعلي (m)','n',0,1],['soil_type','نوع التربة','s',ST,0],
   ['casing','استخدام Casing','b',0,0],['gw','مياه جوفية','b',0,0],['bottom_clean','تنظيف القاع','b',0,0],['notes','ملاحظات','ta',0,0]]},
@@ -290,11 +305,12 @@ const ACTS=[
   ['leg','Leg','s',['A','B','C','D'],1],['template_used','Template مستخدم','b',0,1],['stub_level','منسوب الـ Stub (mm)','n',0,1],
   ['leg_spacing','المسافة بين الـ Stubs (mm)','n',0,1],['plumb_ok','الرأسية (Verticality) مطابقة','b',0,1],['diag_diff','فرق القطرين (mm)','n',0,0],
   ['survey_check','مراجعة المساح','b',0,0],['notes','ملاحظات','ta',0,0]]},
+ {k:'REBAR',s:'Rebar',n:'حديد التسليح (Rebar)',ours:1,f:P4('Rebar & Stub')},
  {k:'GND',s:'Gnd',n:'التأريض (Grounding)',f:[
   ['earth_type','نوع التأريض','s',['Rod','Counterpoise','Rod + Counterpoise','Chemical'],1],['rods','عدد الأقطاب','n',0,0],['cp_len','طول الـ Counterpoise (m)','n',0,0],
   ['resist','المقاومة المقاسة (Ω)','n',0,1],['limit','حد القبول (Ω)','n',0,0],['instrument','الجهاز','t',0,0],['result','النتيجة','s',['Pass','Fail','Retest'],1],['notes','ملاحظات','ta',0,0]]},
- {k:'CONC',s:'Conc',n:'أعمال الخرسانة (Concrete Work)',src:'P04',pre:{phase:'Concrete'}},
- {k:'BKF',s:'Bkf',n:'الردم (Backfilling)',src:'P04',pre:{phase:'Backfill'},ours:1},
+ {k:'CONC',s:'Conc',n:'أعمال الخرسانة (Concrete Work)',f:P4('Concrete')},
+ {k:'BKF',s:'Bkf',n:'الردم (Backfilling)',ours:1,f:P4('Backfill')},
  {k:'ASM',s:'Asm',n:'تجميع البرج (Tower Assembly)',src:'P05',pre:{stage_today:'Sections Assembly'}},
  {k:'ERECT',s:'Erect',n:'تركيب البرج (Tower Erection)',src:'P05',pre:{stage_today:'Legs & Body Erection'}},
  {k:'INS',s:'Ins',n:'تعليق العوازل (Insulators Hanging)',f:[
@@ -423,7 +439,7 @@ function viewReports(){
   document.querySelectorAll('.card.tap').forEach(c=>c.onclick=()=>viewDetail(c.dataset.id));
 }
 function fieldHTML(f,val,pre,ctl){
-  pre=pre||'f_'; const [k,l,t,o,req]=f; const id=pre+k, rq=req?' <em>*</em>':''; const v=val, c=ctl&&ctl.has(k)?' data-ctl="1"':'';
+  pre=pre||'f_'; const [k,l,t,o,req]=f; const id=pre+k, rq=(req?' <em>*</em>':'')+(f[6]?` <small class="tg">[${f[6]}]</small>`:''); const v=val, c=ctl&&ctl.has(k)?' data-ctl="1"':'';
   if(t==='t') return `<label>${l}${rq}</label><input id="${id}" value="${esc(v)}">`;
   if(t==='n') return `<label>${l}${rq}</label><input id="${id}" type="number" step="any" inputmode="decimal" value="${esc(v)}">`;
   if(t==='d') return `<label>${l}${rq}</label><input id="${id}" type="date" value="${esc(v)}">`;
@@ -447,12 +463,13 @@ function viewForm(existing){
   let picker=null; const P=(i,j)=>`t${i}a${j}_`;
   const collect=()=>{ const h=D.header; ['project','weather','temp','eng_name','eng_file','contractor'].forEach(k=>{const e=$('#h_'+k); if(e) h[k]=e.value});
     if($('#rdate')) r.report_date=$('#rdate').value; if($('#noact')) r.no_activity=$('#noact').checked;
-    D.towers.forEach((t,i)=>{const e=$('#tn'+i); if(e) t.no=e.value; t.acts.forEach((a,j)=>{actFields(actDef(a.k)).forEach(f=>{const v=readField(f,P(i,j)); if(v!==undefined) a.d[f[0]]=v})})}); };
+    D.towers.forEach((t,i)=>{const e=$('#tn'+i); if(e) t.no=e.value; const tf=$('#tf'+i); if(tf) t.found=tf.value; t.acts.forEach((a,j)=>{actFields(actDef(a.k)).forEach(f=>{const v=readField(f,P(i,j)); if(v!==undefined) a.d[f[0]]=v})})}); };
   const draw=()=>{ const h=D.header, na=r.no_activity;
     const towersHTML=D.towers.map((t,i)=>`<div class="card"><div class="row"><b>برج ${i+1}</b><button type="button" class="btn small ghost" data-rt="${i}">حذف البرج</button></div>
       <label>رقم البرج <em>*</em></label><input id="tn${i}" list="tl" value="${esc(t.no)}" placeholder="مثال: T-012">
+      <label>نوع الأساس (Foundation Type) <small class="tg">[PTS p109]</small></label><select id="tf${i}"><option value="">—</option>${FOUND.map(x=>`<option ${x===t.found?'selected':''}>${x}</option>`).join('')}</select>
       ${t.acts.length?t.acts.map((a,j)=>{const d=actDef(a.k), fl=actFields(d), ctl=new Set(fl.filter(g=>g[5]).map(g=>g[5][0]));
-        return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}<button type="button" class="btn small ghost" data-ra="${i}.${j}">حذف</button></div>${fl.filter(f=>fvis(f,a.d)).map(f=>fieldHTML(f,a.d[f[0]],P(i,j),ctl)).join('')}</div>`}).join(''):'<div class="hint">لسه مفيش أنشطة فى البرج ده</div>'}
+        return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}${d.tag?`<span class="b gray">${d.tag}</span>`:''}<button type="button" class="btn small ghost" data-ra="${i}.${j}">حذف</button></div>${fl.filter(f=>fvis(f,a.d)).map(f=>fieldHTML(f,a.d[f[0]],P(i,j),ctl)).join('')}</div>`}).join(''):'<div class="hint">لسه مفيش أنشطة فى البرج ده</div>'}
       <button type="button" class="btn blue" data-aa="${i}">+ إضافة نشاط</button></div>`).join('');
     $('#main').innerHTML=`<div class="card"><h2>${existing?'تعديل التقرير':'تقرير يومي جديد'}</h2>
     <label>اسم المشروع <em>*</em></label><input id="h_project" value="${esc(h.project)}">
@@ -465,7 +482,7 @@ function viewForm(existing){
     <label class="mc big"><input type="checkbox" id="noact" ${na?'checked':''}>لا يوجد نشاط اليوم (No Activity Today)</label></div>`+
     (na?'':towersHTML+`<datalist id="tl">${state.towers.map(t=>`<option value="${esc(t.tower_no)}">`).join('')}</datalist><button type="button" class="btn ghost" data-at="1">+ إضافة برج</button>`)+
     `<div class="card"><div id="ferr" class="err"></div><button class="btn" id="bs">حفظ كمسودة</button><button class="btn blue" id="bsub">حفظ وإرسال للمدير</button>${existing?'<button class="btn ghost" id="bx">إلغاء</button>':''}</div>`+
-    (picker!==null?`<div class="ov"><div class="sheet"><div class="row"><b>اختر النشاط</b><button type="button" class="btn small ghost" id="pc">إغلاق</button></div>${ACTS.map(a=>`<button type="button" class="pk" data-k="${a.k}"><span>${a.n}</span>${a.ours?'<span class="b amber">إضافة منا</span>':''}</button>`).join('')}</div></div>`:'');
+    (picker!==null?`<div class="ov"><div class="sheet"><div class="row"><b>اختر النشاط</b><button type="button" class="btn small ghost" id="pc">إغلاق</button></div>${ACTS.map(a=>`<button type="button" class="pk" data-k="${a.k}"><span>${a.n}</span>${a.ours?'<span class="b amber">إضافة منا</span>':''}${a.tag?`<span class="b gray">${a.tag}</span>`:''}</button>`).join('')}</div></div>`:'');
   };
   const save=async status=>{ collect(); const h=D.header, na=r.no_activity; const err=m=>{$('#ferr').textContent=tr(m)};
     D.towers=D.towers.filter(t=>t.no.trim()||t.acts.length); if(!D.towers.length&&!na) D.towers=[{no:'',acts:[]}];
@@ -505,7 +522,7 @@ function viewDetail(id){
   const hdr=[['المشروع',H.project,1],['الطقس',H.weather],['درجة الحرارة',H.temp],['المهندس',H.eng_name,1],['رقم الملف',H.eng_file,1],['المقاول',H.contractor,1]].filter(x=>x[1]!==undefined&&x[1]!=='').map(x=>`<tr><td>${x[0]}</td><td ${x[2]?'data-nt':''}>${esc(x[1])}</td></tr>`).join('');
   $('#main').innerHTML=`<div class="card"><div class="row"><h2>${esc(H.project||'—')}</h2>${stBadge(r)}</div><div class="meta">${esc(r.report_date)}${author?' · <span data-nt>'+esc(author.full_name||author.username)+'</span>':''}</div>
   <table class="kv"><tr><td>التاريخ</td><td>${esc(r.report_date)}</td></tr>${hdr}</table>${r.no_activity?'<p>لا يوجد نشاط اليوم.</p>':''}</div>`+
-  (r.data.towers||[]).filter(t=>t.acts.length).map(t=>`<div class="card"><h2>برج <span data-nt>${esc(t.no)}</span></h2>${t.acts.map(a=>{const d=actDef(a.k);return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}</div><table class="kv">${kvrows(actFields(d),a.d)}</table></div>`}).join('')}</div>`).join('')+
+  (r.data.towers||[]).filter(t=>t.acts.length).map(t=>`<div class="card"><h2>برج <span data-nt>${esc(t.no)}</span></h2>${t.found?`<div class="meta">نوع الأساس: ${esc(t.found)}</div>`:''}${t.acts.map(a=>{const d=actDef(a.k);return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}${d.tag?`<span class="b gray">${d.tag}</span>`:''}</div><table class="kv">${kvrows(actFields(d),a.d)}</table></div>`}).join('')}</div>`).join('')+
   `<div class="card">${r.review_comment?`<div class="note">تعليق المدير: <span data-nt>${esc(r.review_comment)}</span></div>`:''}
   ${canEdit?'<button class="btn" id="ed">تعديل</button>':''}
   ${canReview?'<label>تعليق (إلزامي عند الرفض)</label><textarea id="rc" rows="2"></textarea><button class="btn green" id="ap">اعتماد</button><button class="btn red" id="rj">رفض</button>':''}
@@ -563,7 +580,7 @@ function viewAdmin(){
 function viewMe(){
   $('#main').innerHTML=`<div class="card"><h2 data-nt>${esc(me.full_name||me.username)}</h2><div class="meta">@${esc(me.username)} · ${ROLE_NAMES[me.role]}</div>
   <button class="btn" id="cp">تغيير كلمة المرور</button><button class="btn ghost" id="sy">مزامنة الآن</button><button class="btn red" id="lo">خروج</button>
-  <p class="hint">${VERSION_LABEL} · حقول الأنشطة المعلّمة "إضافة منا" كتبناها نحن وليست من تصميم كلود.</p></div>`;
+  <p class="hint">${VERSION_LABEL} · وسم [PTS] = مؤكد من نص PTS 25CO328 حسب مراجعة هشام، وبدون وسم = من وضعنا. حقول الأنشطة المعلّمة "إضافة منا" كتبناها نحن وليست من تصميم كلود.</p></div>`;
   $('#cp').onclick=()=>changePwScreen(false); $('#sy').onclick=async()=>{await syncOutbox();await loadAll();render();toast('تمت المزامنة')};
   $('#lo').onclick=async()=>{ if(outbox().length&&!confirm(tr('فيه تقارير لم تُرفع وهتضيع لو خرجت. تكمل؟'))) return; localStorage.removeItem('dr-outbox');localStorage.removeItem('dr-cache');localStorage.removeItem('dr-me'); await sb.auth.signOut(); loginScreen();};
 }
