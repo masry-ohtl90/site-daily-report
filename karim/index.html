@@ -1,0 +1,384 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d3b66"><link rel="manifest" href="manifest.json"><title>التقرير اليومي - نسخة كريم</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230d3b66'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f1f4f8;color:#14202e;direction:rtl;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;background:#0d3b66;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center;z-index:5}header .ver{background:#ffffff26;border-radius:10px;padding:2px 9px;font-size:12px}header #net{margin-inline-start:auto;font-size:12px}
+.off,.pend{font-style:normal;background:#f59e0b;color:#000;border-radius:8px;padding:2px 7px;margin-inline-start:4px}
+main{padding:12px 12px 90px;max-width:640px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #d8dee6;z-index:5}nav button{flex:1;border:0;background:none;padding:8px 2px 10px;font-size:12px;color:#5b6b7c;font-family:inherit}nav button span{display:block;font-size:20px}nav button.on{color:#0d3b66;font-weight:700}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0001}.card.tap{cursor:pointer}
+h1{margin:6px 0}h2{margin:0 0 8px;font-size:18px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.meta{color:#5b6b7c;font-size:13px;margin-top:4px}
+label{display:block;margin:12px 0 4px;font-size:14px;font-weight:600}em{color:#c00;font-style:normal}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c9d2dc;border-radius:10px;font:inherit;background:#fff}
+.btn{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:#0d3b66;color:#fff;font:inherit;font-weight:700}.btn.blue{background:#1d6fd6}.btn.green{background:#14833b}.btn.red{background:#c0392b}.btn.ghost{background:#e6ebf1;color:#14202e}.btn.small{display:inline-block;width:auto;margin:0;padding:6px 10px;font-size:13px}
+.b{display:inline-block;border-radius:9px;padding:2px 8px;font-size:12px;margin-inline-start:4px;color:#fff}.gray{background:#7b8794}.blue{background:#1d6fd6}.green{background:#14833b}.red{background:#c0392b}.amber{background:#f59e0b;color:#000}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.chip{border:1px solid #c9d2dc;background:#fff;border-radius:16px;padding:6px 12px;font:inherit;font-size:13px;white-space:nowrap}.chip.on{background:#0d3b66;color:#fff;border-color:#0d3b66}
+.login{max-width:380px;margin:8vh auto;padding:18px;text-align:center}.login form{text-align:right;background:#fff;border-radius:14px;padding:14px}.logo{font-size:44px}.sub,.hint{color:#5b6b7c;font-size:13px}.err{color:#c0392b;margin-top:8px;font-size:14px;min-height:18px}
+.empty{text-align:center;color:#7b8794;padding:30px}.kv{width:100%;border-collapse:collapse}.kv td{padding:7px 4px;border-bottom:1px solid #eef1f5;font-size:14px;vertical-align:top}.kv td:first-child{color:#5b6b7c;width:45%}
+.ms{display:flex;flex-wrap:wrap;gap:6px}.mc{display:flex;align-items:center;gap:6px;font-weight:400;margin:0;background:#f1f4f8;border-radius:8px;padding:6px 9px}.mc input{width:auto}.mc.big{background:#fff7e0;margin-top:14px;padding:10px}
+.note{background:#fff3cd;border-radius:10px;padding:10px;margin-top:10px}.urow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #eef1f5}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#14202e;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90%}#toast.on{opacity:1}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>// Field definitions. [key, label, type, options, required, when]
+// types: t text, n number, s select, b yes/no, d date, tm time, ta textarea, ms multi
+const Y='نعم/لا';
+const STAGES = {
+ P01:{name:'المسح (Survey)',ver:'claude',f:[
+  ['activity','النشاط','s',['Tower Center Staking','Leg Staking','Profile & Clearance Check','Levels After Excavation','Stub Setting Check','As-Built Survey','Revised Spotting'],1],
+  ['instrument','الجهاز','s',['Total Station','GNSS RTK','Digital Level'],1],
+  ['calib_valid','معايرة الجهاز سارية','b',0,1],
+  ['benchmark_ref','رقم الـ Benchmark','t',0,1],
+  ['dev_h','الانحراف الأفقي (mm)','n',0,0],['dev_v','الانحراف الرأسي (mm)','n',0,0],
+  ['result','النتيجة','s',['Accepted','Re-stake','Revised Spotting Needed'],1],
+  ['crossings_found','تقاطعات','ms',['Road','Railway','Pipeline','Power Line','Telecom','Canal/Wadi','None'],1],
+  ['obstruction','يوجد عائق','b',0,1],
+  ['notes','ملاحظات','ta',0,0]]},
+ P02:{name:'التصاريح و ROW',f:[
+  ['item_type','النوع','s',['Land/ROW Clearance','Tree/Obstruction Removal','Access Permission','Crossing-Road','Crossing-Railway','Crossing-Pipeline','Crossing-Existing OHL/Utility','Environmental Permit','Municipality/Authority Permit','Outage/Line Clearance'],1],
+  ['applies_to','ينطبق على (أبراج / Spans)','t',0,1],
+  ['ref_no','رقم التصريح','t',0,0],
+  ['status','الحالة','s',['Not Required','Not Applied','Submitted','Approved','Approved with Conditions','Rejected','Expired','Blocked by Owner'],1],
+  ['expiry_date','تاريخ الانتهاء','d',0,0],
+  ['land_status','حالة الأرض','s',['Cleared','Partially Cleared','Not Cleared','Disputed'],1],
+  ['block_reason','سبب التعطيل','s',['Owner Refusal','Compensation Pending','Authority Approval Pending','Legal','Security','Other'],0,['land_status',['Partially Cleared','Not Cleared','Disputed']]],
+  ['follow_up','إجراء المتابعة','ta',0,0]]},
+ P03:{name:'طرق الوصول (Access)',f:[
+  ['segment_ref','المقطع / البرج المخدوم','t',0,1],
+  ['activity','النشاط','s',['New Track','Grading','Compaction','Gravel Placement','Culvert/Crossing Installation','Ramp','Repair','Water Spraying'],1],
+  ['length_done','الطول المنفذ (m)','n',0,1],['width','العرض (m)','n',0,1],
+  ['surface_condition','حالة السطح','s',['Good','Fair','Poor','Impassable'],1],
+  ['suitable_for','صالح لـ','ms',['4x4','Dump Truck','Trailer/Lowbed','Mobile Crane','Piling Rig','Stringing Equipment'],1],
+  ['access_ready','الطريق جاهز','b',0,1],
+  ['restriction','قيود','ta',0,0]]},
+ P04:{name:'الأساسات (Foundations)',f:[
+  ['phase','المرحلة','s',['Excavation','Rebar & Stub','Concrete','Backfill'],1],
+  ['leg','Leg','s',['A','B','C','D'],0],
+  // Excavation
+  ['act_l','الطول الفعلي (m)','n',0,1,['phase',['Excavation']]],['act_w','العرض الفعلي (m)','n',0,1,['phase',['Excavation']]],['act_d','العمق الفعلي (m)','n',0,1,['phase',['Excavation']]],
+  ['soil_type','نوع التربة','s',['Sand','Silty Sand','Clay','Gravel','Weathered Rock','Hard Rock','Saline/Sabkha','Mixed'],1,['phase',['Excavation']]],
+  ['matches_geotech','مطابق للـ Geotech','b',0,1,['phase',['Excavation']]],
+  ['groundwater','مياه جوفية','b',0,1,['phase',['Excavation']]],
+  ['support','الدعم','s',['Open Cut','Benched','Sloped','Shored'],1,['phase',['Excavation']]],
+  ['bearing_check','فحص التربة','s',['Pass','Fail','Remedial Required'],1,['phase',['Excavation']]],
+  ['safety_fence','حواجز السلامة','b',0,1,['phase',['Excavation']]],
+  // Rebar & stub
+  ['rebar_mir_ref','MIR الحديد','t',0,1,['phase',['Rebar & Stub']]],
+  ['heat_no','رقم الـ Heat','t',0,1,['phase',['Rebar & Stub']]],
+  ['cover_meas','الغطاء الفعلي (mm)','n',0,1,['phase',['Rebar & Stub']]],
+  ['rebar_tonnage','طن الحديد','n',0,1,['phase',['Rebar & Stub']]],
+  ['stub_level','منسوب الـ Stub (mm)','n',0,1,['phase',['Rebar & Stub']]],
+  ['leg_spacing','مسافة بين الـ Stubs (mm)','n',0,1,['phase',['Rebar & Stub']]],
+  ['earthing_embedded','Earthing مدفون','b',0,1,['phase',['Rebar & Stub']]],
+  ['prepour_ir_status','Pre-pour IR','s',['Pending','Approved','Approved with Comments','Rejected'],1,['phase',['Rebar & Stub']]],
+  // Concrete
+  ['plant','محطة الخرسانة','t',0,1,['phase',['Concrete']]],
+  ['grade','الرتبة (Grade)','t',0,1,['phase',['Concrete']]],
+  ['actual_vol','الحجم الفعلي (m³)','n',0,1,['phase',['Concrete']]],
+  ['trucks','عدد الـ Trucks','n',0,1,['phase',['Concrete']]],
+  ['slump','Slump (mm)','n',0,1,['phase',['Concrete']]],
+  ['conc_temp','حرارة الخرسانة (°C)','n',0,1,['phase',['Concrete']]],
+  ['cube_set_id','رقم مجموعة المكعبات','t',0,1,['phase',['Concrete']]],
+  ['curing_method','طريقة المعالجة','s',['Wet Hessian','Curing Compound','Ponding','Plastic Sheet'],1,['phase',['Concrete']]],
+  // Backfill
+  ['backfill_material','مادة الردم','s',['Excavated Suitable','Imported Select Fill','Lean Mix'],1,['phase',['Backfill']]],
+  ['layers','عدد الطبقات','n',0,1,['phase',['Backfill']]],
+  ['compaction_pct','نسبة الدمك (%)','n',0,1,['phase',['Backfill']]],
+  ['earth_resistance','مقاومة الأرضي (Ω)','n',0,0,['phase',['Backfill']]],
+  ['foundation_ir_status','IR قبول الأساس','s',['Pending','Approved','Rejected'],1,['phase',['Backfill']]],
+  ['notes','ملاحظات','ta',0,0]]},
+ P05:{name:'تركيب البرج (Erection)',f:[
+  ['stage_today','مرحلة اليوم','s',['Material Check','Sections Assembly','Legs & Body Erection','Cross-arms Erection','Peak & Ground-wire Peak','Bolt Tightening','Final Inspection & Punch List','Handover to Stringing'],1],
+  ['method','طريقة التركيب','s',['Ground Assembly + Mobile Crane','Gin Pole','Derrick/Tower Crane','Climbing Crane'],1],
+  ['lifting_plan_ref','رقم Lifting Plan','t',0,0],
+  ['crane_inspection_valid','فحص الونش ساري','b',0,0],
+  ['members_pct','نسبة تركيب الأعضاء (%)','n',0,1],
+  ['steel_erected','طن مركّب اليوم','n',0,1],
+  ['bolts_torqued','Bolts مشدودة بالـ Torque','b',0,0],
+  ['footing_resistance','مقاومة الأرضي للأساس (Ω)','n',0,0],
+  ['phase_plates','لوحات الفازات مركّبة','b',0,0],
+  ['punch_open','Punch items مفتوحة','n',0,0],
+  ['handover','Handover للـ Stringing','s',['Not Ready','Offered','Accepted by EE','Rejected by EE'],0],
+  ['notes','ملاحظات','ta',0,0]]},
+ // P06-P11: written by us from standard OHTL practice (not Claude's fields)
+ P06:{name:'شد الموصلات (Stringing)',ours:1,f:[
+  ['section_ref','القطاع (من برج إلى برج)','t',0,1],
+  ['activity','النشاط','s',['Stringing Blocks Installation','Pilot Rope','Pulling Rope','Conductor Stringing','OPGW / Earth Wire Stringing','Pulling & Tensioning Setup','Pilot Rope Removal'],1],
+  ['wire','الموصل / الفاز','s',['Phase A','Phase B','Phase C','OPGW','Earth Wire'],1],
+  ['method','الطريقة','s',['Tension Stringing','Slack Stringing','Drone Pilot'],1],
+  ['drum_nos','أرقام الـ Drums','t',0,0],
+  ['length_strung','الطول المشدود (m)','n',0,1],
+  ['max_tension','أقصى شد (kN)','n',0,0],
+  ['crossing_protection','حماية التقاطعات منفذة','b',0,1],
+  ['grounding_ok','Earthing للموصل/الحبل مطبق','b',0,1],
+  ['comms_ok','اللاسلكي شغال بين المواقع','b',0,1],
+  ['wind_speed','سرعة الرياح (m/s)','n',0,0],
+  ['damage','تلف في الموصل','b',0,1],
+  ['readiness_accepted','استلام الأبراج (Readiness) تم','b',0,1],
+  ['permit_ref','رقم تصريح العمل','t',0,0],
+  ['notes','ملاحظات','ta',0,0]]},
+ P07:{name:'الترخيم (Sagging)',ours:1,f:[
+  ['section_ref','القطاع (Dead-end إلى Dead-end)','t',0,1],
+  ['ruling_span','الـ Ruling Span (m)','n',0,1],
+  ['wire','الموصل / الفاز','s',['Phase A','Phase B','Phase C','OPGW','Earth Wire'],1],
+  ['conductor_temp','حرارة الموصل (°C)','n',0,1],
+  ['sag_design','Sag التصميم (m)','n',0,1],
+  ['sag_measured','Sag المقاس (m)','n',0,1],
+  ['method','طريقة القياس','s',['Total Station','Theodolite','Dynamometer','Time of Return'],1],
+  ['result','النتيجة','s',['Accepted','Re-sag Required'],1],
+  ['notes','ملاحظات','ta',0,0]]},
+ P08:{name:'التثبيت (Clipping)',ours:1,f:[
+  ['clamp_type','نوع الـ Clamp','s',['Suspension','Tension / Compression','Jumper'],1],
+  ['phases_done','الفازات المنفذة','ms',['A','B','C','OPGW','EW'],1],
+  ['armour_rods','Armour Rods','b',0,1],
+  ['spacers','عدد Spacers/Dampers المركبة','n',0,0],
+  ['jumpers','Jumpers مركبة','b',0,0],
+  ['torque_checked','Torque مفحوص','b',0,1],
+  ['clearance_ok','الـ Clearances مطابقة','b',0,1],
+  ['markers','Bird diverters / Aviation markers','b',0,0],
+  ['ir_no','رقم IR','t',0,0],
+  ['notes','ملاحظات','ta',0,0]]},
+ P09:{name:'الاختبارات (Testing)',ours:1,f:[
+  ['test_type','نوع الاختبار','s',['Insulation Resistance','Continuity','Phase Sequence / Identification','Tower Footing Resistance','OPGW OTDR','Line Patrol / Visual'],1],
+  ['scope_ref','البرج / القطاع','t',0,1],
+  ['instrument','الجهاز','t',0,1],
+  ['calib_valid','معايرة الجهاز سارية','b',0,1],
+  ['value','القيمة المقاسة','n',0,0],
+  ['unit','الوحدة','s',['MΩ','Ω','dB','—'],0],
+  ['limit','حد القبول (من الـ Spec)','t',0,0],
+  ['result','النتيجة','s',['Pass','Fail','Retest'],1],
+  ['witness','حضور الاستشاري/العميل','s',['Consultant','Client','Third Party','None'],0],
+  ['report_no','رقم التقرير','t',0,0],
+  ['notes','ملاحظات','ta',0,0]]},
+ P10:{name:'ما قبل التشغيل والتشغيل التجريبي',ours:1,f:[
+  ['line_patrol','Line Patrol نهائي تم','b',0,1],
+  ['punch_open','Punch items مفتوحة','n',0,1],
+  ['earthing_ok','Earthing مطابق','b',0,1],
+  ['clearances_ok','Clearances مطابقة','b',0,1],
+  ['tests_complete','كل الاختبارات مكتملة ومقبولة','b',0,1],
+  ['protection_ok','إعدادات الحماية منسقة مع المحطتين','b',0,1],
+  ['bays_ready','Bays جاهزة في المحطتين','b',0,1],
+  ['precomm_ir','رقم IR ما قبل التشغيل','t',0,0],
+  ['status','الحالة','s',['In Progress','Ready for Energization','On Hold'],1],
+  ['notes','ملاحظات','ta',0,0]]},
+ P11:{name:'التشغيل بالجهد (Energization)',ours:1,f:[
+  ['permit_ref','رقم تصريح التشغيل / Outage','t',0,1],
+  ['step','الخطوة','s',['Line Charging from End A','Line Charging from End B','Load Pickup'],1],
+  ['voltage_kv','الجهد (kV)','n',0,1],
+  ['both_ends','تأكيد المحطتين','b',0,1],
+  ['hold_point','Hold Point معتمد (PM)','b',0,1],
+  ['charge_hours','مدة الشحن بدون حمل (hr)','n',0,0],
+  ['abnormal','ملاحظات غير طبيعية (Corona/صوت/Trip)','b',0,1],
+  ['result','النتيجة','s',['Energized OK','Tripped','Postponed'],1],
+  ['notes','ملاحظات','ta',0,0]]}
+};
+const ROLE_STAGES={civil:['P01','P02','P03','P04','P05'],ee:['P06','P07','P08','P09','P10','P11'],pm:[],admin:[]};
+const ROLE_NAMES={civil:'مهندس مدني',ee:'مهندس كهرباء',pm:'مدير مشروع',admin:'أدمن'};
+</script><script>const SB_URL='https://iaruphtfkudnfrmharfz.supabase.co', SB_KEY='sb_publishable_LnMovLjEwwbkXEooPfVyIg_mN8uhCKQ';
+const VERSION='karim', VERSION_LABEL='نسخة كريم';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sb=null, me=null, state={tab:'reports',reports:[],towers:[],users:[],filter:'all'};
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)};
+const online=()=>navigator.onLine;
+
+function boot(){
+  if(!window.supabase){ $('#app').innerHTML='<div class="card">لازم نت أول مرة لتحميل التطبيق.</div>'; return; }
+  sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'dr-auth'}});
+  if(location.hash==='#setup') return setupScreen();
+  start();
+}
+async function start(){
+  let sess=null;
+  try{ const r=await sb.auth.getSession(); sess=r.data.session }catch(e){}
+  if(!sess) return loginScreen();
+  me=LS.get('dr-me',null);
+  if(online()){ const {data}=await sb.from('profiles').select('*').eq('id',sess.user.id).maybeSingle(); if(data){me=data;LS.set('dr-me',me)} else {await sb.auth.signOut(); return loginScreen('الحساب غير موجود')} }
+  if(!me) return loginScreen();
+  if(!me.active){ await sb.auth.signOut(); return loginScreen('الحساب موقوف. كلم الأدمن.'); }
+  if(me.must_change) return changePwScreen(true);
+  await loadAll(); shell(); window.addEventListener('online',()=>{syncOutbox();});
+  syncOutbox();
+}
+function loginScreen(msg){
+  $('#app').innerHTML=`<div class="login"><div class="logo">📋</div><h1>التقرير اليومي</h1><p class="sub">خطوط النقل 380kV · ${VERSION_LABEL}</p>
+  <form id="lf"><label>اسم المستخدم</label><input id="u" autocomplete="username" autocapitalize="none" required>
+  <label>كلمة المرور</label><input id="p" type="password" autocomplete="current-password" required>
+  <button class="btn">دخول</button><div class="err" id="le">${esc(msg||'')}</div></form>
+  <p class="hint">الحسابات بيعملها الأدمن فقط. أول دخول لازم يكون بالنت.</p></div>`;
+  $('#lf').onsubmit=async e=>{e.preventDefault();$('#le').textContent='';
+    const u=$('#u').value.trim().toLowerCase();
+    const {error}=await sb.auth.signInWithPassword({email:u+'@dr.local',password:$('#p').value});
+    if(error){$('#le').textContent=error.message.includes('Invalid')?'اسم المستخدم أو كلمة المرور غلط':(error.message.includes('banned')?'الحساب موقوف':'تعذر الدخول: '+error.message);return}
+    start();};
+}
+function setupScreen(){
+  $('#app').innerHTML=`<div class="login"><div class="logo">🔧</div><h1>إعداد أول أدمن</h1><p class="sub">يشتغل مرة واحدة فقط قبل إنشاء أي حساب</p>
+  <form id="sf"><label>اسم المستخدم</label><input id="su" value="admin" required>
+  <label>الاسم</label><input id="sn" value="Admin" required>
+  <label>كلمة المرور</label><input id="sp" type="password" autocomplete="new-password" required>
+  <button class="btn">إنشاء</button><div class="err" id="se"></div></form></div>`;
+  $('#sf').onsubmit=async e=>{e.preventDefault();
+    const {error}=await sb.rpc('bootstrap_admin',{p_username:$('#su').value.trim().toLowerCase(),p_password:$('#sp').value,p_name:$('#sn').value});
+    if(error){$('#se').textContent=error.message;return}
+    location.hash='';location.reload();};
+}
+function changePwScreen(forced){
+  $('#app').innerHTML=`<div class="login"><div class="logo">🔑</div><h1>${forced?'غيّر كلمة المرور المؤقتة':'تغيير كلمة المرور'}</h1>
+  <form id="cf"><label>كلمة المرور الجديدة (8 حروف على الأقل)</label><input id="np" type="password" minlength="8" autocomplete="new-password" required>
+  <label>تأكيدها</label><input id="np2" type="password" minlength="8" autocomplete="new-password" required>
+  <button class="btn">حفظ</button>${forced?'':'<button type="button" class="btn ghost" id="cc">رجوع</button>'}<div class="err" id="ce"></div></form></div>`;
+  if(!forced) $('#cc').onclick=()=>shell();
+  $('#cf').onsubmit=async e=>{e.preventDefault();
+    if($('#np').value!==$('#np2').value){$('#ce').textContent='كلمتين المرور مش متطابقين';return}
+    const {error}=await sb.auth.updateUser({password:$('#np').value});
+    if(error){$('#ce').textContent=error.message;return}
+    await sb.rpc('i_changed_password'); me.must_change=false; LS.set('dr-me',me);
+    toast('تم تغيير كلمة المرور'); await loadAll(); shell();};
+}
+async function loadAll(){
+  const cached=LS.get('dr-cache',{reports:[],towers:[]});
+  if(online()){
+    const [r,t]=await Promise.all([sb.from('reports').select('*').order('report_date',{ascending:false}).order('created_at',{ascending:false}).limit(300),sb.from('towers').select('*').order('tower_no')]);
+    if(!r.error&&!t.error){cached.reports=r.data;cached.towers=t.data;LS.set('dr-cache',cached)}
+    if(me.role==='admin'){const u=await sb.from('profiles').select('*').order('created_at');if(!u.error)state.users=u.data}
+  }
+  state.reports=cached.reports; state.towers=cached.towers;
+}
+const outbox=()=>LS.get('dr-outbox',[]);
+function allReports(){
+  const ob=outbox(), ids=new Set(ob.map(x=>x.id));
+  return [...ob.map(x=>({...x,_pending:true})),...state.reports.filter(x=>!ids.has(x.id))];
+}
+async function syncOutbox(){
+  if(!online()||!sb) return; let ob=outbox(); if(!ob.length) return;
+  let ok=0;
+  for(const r of ob){ const row={...r}; delete row._pending;
+    const {error}=await sb.from('reports').upsert(row); if(!error){ok++;ob=ob.filter(x=>x.id!==r.id);LS.set('dr-outbox',ob)} else {toast('فشل رفع تقرير: '+error.message);break}
+  }
+  if(ok){toast('اترفع '+ok+' تقرير'); await loadAll(); render()}
+}
+function shell(){
+  const tabs=[['reports','التقارير','📄']];
+  if(ROLE_STAGES[me.role].length) tabs.push(['new','جديد','➕']);
+  tabs.push(['towers','الأبراج','🗼']);
+  if(me.role==='admin') tabs.push(['admin','الإدارة','👥']);
+  tabs.push(['me','حسابي','👤']);
+  if(!tabs.find(t=>t[0]===state.tab)) state.tab='reports';
+  $('#app').innerHTML=`<header><b>التقرير اليومي</b><span class="ver">${VERSION_LABEL}</span><span id="net"></span></header><main id="main"></main>
+  <nav>${tabs.map(t=>`<button data-t="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('')}</nav>`;
+  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;render()});
+  render();
+}
+function render(){
+  const n=outbox().length; $('#net').innerHTML=(online()?'':'<i class="off">أوفلاين</i> ')+(n?`<i class="pend">${n} لم يُرفع</i>`:'');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===state.tab));
+  ({reports:viewReports,new:()=>viewForm(),towers:viewTowers,admin:viewAdmin,me:viewMe})[state.tab]();
+}
+const stBadge=r=>{const m={draft:['مسودة','gray'],submitted:['مُرسل','blue'],approved:['معتمد','green'],rejected:['مرفوض','red']}[r.status]||['',''];return `<span class="b ${m[1]}">${m[0]}</span>`+(r._pending?'<span class="b amber">لم يُرفع</span>':'')};
+function viewReports(){
+  const f=state.filter, list=allReports().filter(r=>f==='all'||r.status===f||(f==='mine'&&r.author===me.id));
+  const names=Object.fromEntries(state.users.map(u=>[u.id,u.full_name||u.username]));
+  $('#main').innerHTML=`<div class="chips">${[['all','الكل'],['mine','تقاريري'],['draft','مسودات'],['submitted','مُرسلة'],['approved','معتمدة'],['rejected','مرفوضة']].map(c=>`<button class="chip ${f===c[0]?'on':''}" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>`+
+  (list.length?list.map(r=>`<div class="card tap" data-id="${r.id}"><div class="row"><b>${esc(STAGES[r.stage].name)}</b>${stBadge(r)}</div><div class="meta">${esc(r.report_date)} · برج ${esc(r.tower_no||'—')} ${r.no_activity?'· لا نشاط':''}</div></div>`).join(''):'<div class="empty">مفيش تقارير هنا.</div>');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{state.filter=b.dataset.f;viewReports()});
+  document.querySelectorAll('.card.tap').forEach(c=>c.onclick=()=>viewDetail(c.dataset.id));
+}
+function fieldHTML(f,val){
+  const [k,l,t,o,req]=f; const id='f_'+k, rq=req?' <em>*</em>':''; const v=val;
+  if(t==='t') return `<label>${l}${rq}</label><input id="${id}" value="${esc(v)}">`;
+  if(t==='n') return `<label>${l}${rq}</label><input id="${id}" type="number" step="any" inputmode="decimal" value="${esc(v)}">`;
+  if(t==='d') return `<label>${l}${rq}</label><input id="${id}" type="date" value="${esc(v)}">`;
+  if(t==='ta') return `<label>${l}${rq}</label><textarea id="${id}" rows="3">${esc(v)}</textarea>`;
+  if(t==='s') return `<label>${l}${rq}</label><select id="${id}"><option value="">—</option>${o.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  if(t==='b') return `<label>${l}${rq}</label><select id="${id}"><option value="">—</option><option value="yes" ${v==='yes'?'selected':''}>نعم</option><option value="no" ${v==='no'?'selected':''}>لا</option></select>`;
+  if(t==='ms'){const a=v||[];return `<label>${l}${rq}</label><div class="ms" id="${id}">${o.map(x=>`<label class="mc"><input type="checkbox" value="${esc(x)}" ${a.includes(x)?'checked':''}>${esc(x)}</label>`).join('')}</div>`}
+}
+function readField(f){
+  const [k,,t]=f, el=$('#f_'+k); if(!el) return undefined;
+  if(t==='ms') return [...el.querySelectorAll('input:checked')].map(i=>i.value);
+  if(t==='n') return el.value===''?'':Number(el.value);
+  return el.value;
+}
+function viewForm(existing){
+  const allowed=ROLE_STAGES[me.role]; const r=existing||{id:crypto.randomUUID(),report_date:new Date().toISOString().slice(0,10),stage:allowed[0],tower_no:'',no_activity:false,data:{},status:'draft'};
+  const sv=r.stage;
+  $('#main').innerHTML=`<div class="card"><h2>${existing?'تعديل تقرير':'تقرير جديد'}</h2>
+  <label>المرحلة</label><select id="stage">${allowed.map(s=>`<option value="${s}" ${s===sv?'selected':''}>${s} · ${STAGES[s].name}${STAGES[s].ours?'':''}</option>`).join('')}</select>
+  <label>التاريخ</label><input id="rdate" type="date" value="${r.report_date}">
+  <label>رقم البرج</label><input id="tw" list="tl" value="${esc(r.tower_no)}" placeholder="مثال: T-012"><datalist id="tl">${state.towers.map(t=>`<option value="${esc(t.tower_no)}">`).join('')}</datalist>
+  <label class="mc big"><input type="checkbox" id="noact" ${r.no_activity?'checked':''}>لا يوجد نشاط اليوم (No Activity Today)</label>
+  <div id="flds"></div>
+  <div id="ferr" class="err"></div>
+  <button class="btn" id="bs">حفظ كمسودة</button><button class="btn blue" id="bsub">حفظ وإرسال للمدير</button>${existing?'<button class="btn ghost" id="bx">إلغاء</button>':''}</div>`;
+  const draw=()=>{const s=$('#stage').value; const data=Object.assign({},r.data);
+    const cur=()=>{const o={};STAGES[s].f.forEach(f=>{const v=readField(f);if(v!==undefined)o[f[0]]=v});return o};
+    const paint=()=>{const d=Object.assign({},data,cur()); Object.assign(data,d);
+      $('#flds').innerHTML=($('#noact').checked?'<div class="hint">مفيش نشاط. تقدر تسجل ملاحظة بس.</div>':'')+STAGES[s].f.filter(f=>!($('#noact').checked&&f[0]!=='notes')).filter(f=>!f[5]||f[5][1].includes(data[f[5][0]])).map(f=>fieldHTML(f,data[f[0]])).join('');
+      STAGES[s].f.forEach(f=>{const el=$('#f_'+f[0]); if(el&&STAGES[s].f.some(g=>g[5]&&g[5][0]===f[0])) el.onchange=paint});};
+    $('#noact').onchange=paint; paint(); return ()=>({...data,...cur()});};
+  let getData=draw(); $('#stage').onchange=()=>{r.data={};$('#flds').innerHTML='';getData=draw()};
+  const save=async status=>{
+    const stage=$('#stage').value, na=$('#noact').checked; const data=getData();
+    if(!$('#tw').value.trim()&&!na){$('#ferr').textContent='اكتب رقم البرج';return}
+    if(status==='submitted'&&!na){ const miss=STAGES[stage].f.filter(f=>f[4]&&(!f[5]||f[5][1].includes(data[f[5][0]]))&&(data[f[0]]===undefined||data[f[0]]===''||(Array.isArray(data[f[0]])&&!data[f[0]].length))); if(miss.length){$('#ferr').textContent='ناقص: '+miss.map(f=>f[1]).join('، ');return} }
+    const row={id:r.id,report_no:r.report_no||null,report_date:$('#rdate').value,author:r.author||me.id,stage,tower_no:$('#tw').value.trim(),no_activity:na,data:na?{notes:data.notes||''}:data,status,app_version:VERSION,updated_at:new Date().toISOString()};
+    const ob=outbox().filter(x=>x.id!==row.id); ob.push(row); LS.set('dr-outbox',ob);
+    state.tab='reports'; shell(); await syncOutbox(); render();
+    toast(online()?'تم الحفظ':'اتحفظ على الجهاز، هيترفع مع أول نت');};
+  $('#bs').onclick=()=>save('draft'); $('#bsub').onclick=()=>save('submitted'); if(existing) $('#bx').onclick=()=>viewDetail(r.id);
+}
+function viewDetail(id){
+  const r=allReports().find(x=>x.id===id); if(!r) return viewReports(); const S=STAGES[r.stage];
+  const author=state.users.find(u=>u.id===r.author); 
+  const rows=S.f.filter(f=>r.data&&r.data[f[0]]!==undefined&&r.data[f[0]]!==''&&!(Array.isArray(r.data[f[0]])&&!r.data[f[0]].length)).map(f=>{let v=r.data[f[0]];if(f[2]==='b')v=v==='yes'?'نعم':'لا';if(Array.isArray(v))v=v.join('، ');return `<tr><td>${esc(f[1])}</td><td>${esc(v)}</td></tr>`}).join('');
+  const mine=r.author===me.id, canEdit=mine&&['draft','rejected'].includes(r.status)&&ROLE_STAGES[me.role].includes(r.stage);
+  const canReview=me.role==='pm'&&r.status==='submitted'&&!r._pending;
+  $('#main').innerHTML=`<div class="card"><div class="row"><h2>${esc(S.name)}</h2>${stBadge(r)}</div><div class="meta">${esc(r.report_date)} · برج ${esc(r.tower_no||'—')}${author?' · '+esc(author.full_name||author.username):''}</div>
+  ${r.no_activity?'<p>لا يوجد نشاط اليوم.</p>':''}<table class="kv">${rows}</table>
+  ${r.review_comment?`<div class="note">تعليق المدير: ${esc(r.review_comment)}</div>`:''}
+  ${canEdit?'<button class="btn" id="ed">تعديل</button>':''}
+  ${canReview?'<label>تعليق (إلزامي عند الرفض)</label><textarea id="rc" rows="2"></textarea><button class="btn green" id="ap">اعتماد</button><button class="btn red" id="rj">رفض</button>':''}
+  <button class="btn ghost" id="bk">رجوع</button></div>`;
+  $('#bk').onclick=()=>{state.tab='reports';render()};
+  if(canEdit) $('#ed').onclick=()=>{state.tab='new';shell();viewForm(r)};
+  const review=async st=>{ const c=$('#rc').value.trim(); if(st==='rejected'&&!c) return toast('اكتب سبب الرفض');
+    const {error}=await sb.from('reports').update({status:st,review_comment:c||null,reviewed_by:me.id,updated_at:new Date().toISOString()}).eq('id',r.id);
+    if(error) return toast(error.message); await loadAll(); state.tab='reports'; render(); toast(st==='approved'?'تم الاعتماد':'تم الرفض');};
+  if(canReview){$('#ap').onclick=()=>review('approved');$('#rj').onclick=()=>review('rejected')}
+}
+function viewTowers(){
+  const isA=me.role==='admin';
+  const stat=t=>{const rs=allReports().filter(r=>r.tower_no===t.tower_no&&r.status==='approved'&&!r.no_activity);return [...new Set(rs.map(r=>r.stage))].sort().join(' ')};
+  $('#main').innerHTML=(isA?`<div class="card"><h2>إضافة أبراج</h2><label>رقم برج في كل سطر (ممكن: رقم، نوع، أساس)</label><textarea id="tl" rows="4" placeholder="T-001, Suspension, Pad&Chimney"></textarea><button class="btn" id="ta">إضافة</button></div>`:'')+
+  `<div class="card"><h2>سجل الأبراج (${state.towers.length})</h2>`+(state.towers.length?`<table class="kv">${state.towers.map(t=>`<tr><td>${esc(t.tower_no)}<br><small>${esc(t.tower_type||'')} ${esc(t.foundation_type||'')}</small></td><td><small>${stat(t)||'—'}</small></td></tr>`).join('')}</table><p class="hint">العمود التاني: المراحل المعتمدة لكل برج.</p>`:'<div class="empty">لسه مفيش أبراج.</div>')+'</div>';
+  if(isA) $('#ta').onclick=async()=>{const rows=$('#tl').value.split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(a=>a[0]).map(a=>({tower_no:a[0],tower_type:a[1]||null,foundation_type:a[2]||null}));
+    if(!rows.length) return; const {error}=await sb.from('towers').upsert(rows,{onConflict:'tower_no'}); if(error) return toast(error.message); await loadAll(); viewTowers(); toast('تمت الإضافة');};
+}
+function genPw(){const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(10));r.forEach(x=>s+=a[x%a.length]);return s}
+function viewAdmin(){
+  $('#main').innerHTML=`<div class="card"><h2>إنشاء حساب مهندس</h2><form id="uf"><label>اسم المستخدم (إنجليزي صغير، بدون مسافات)</label><input id="nu" pattern="[a-z0-9._-]{3,32}" required>
+  <label>الاسم</label><input id="nn" required><label>الدور</label><select id="nr">${['civil','ee','pm','admin'].map(r=>`<option value="${r}">${ROLE_NAMES[r]}</option>`).join('')}</select>
+  <label>كلمة مرور مؤقتة</label><div class="row"><input id="npw" required minlength="8"><button type="button" class="btn small" id="gp">توليد</button></div>
+  <button class="btn">إنشاء</button><div class="hint">المهندس لازم يغير كلمة المرور في أول دخول. سلّمله كلمة المرور بنفسك.</div></form></div>
+  <div class="card"><h2>الحسابات (${state.users.length})</h2>${state.users.map(u=>`<div class="urow"><div><b>${esc(u.username)}</b> · ${esc(u.full_name)}<br><small>${ROLE_NAMES[u.role]} ${u.active?'':'· <span class="red">موقوف</span>'} ${u.must_change?'· كلمة مؤقتة':''}</small></div>
+  ${u.id===me.id?'':`<div><button class="btn small" data-a="rp" data-id="${u.id}">كلمة جديدة</button> <button class="btn small ghost" data-a="sp" data-id="${u.id}" data-v="${u.active?0:1}">${u.active?'إيقاف':'تفعيل'}</button></div>`}</div>`).join('')}</div>`;
+  $('#gp').onclick=()=>{$('#npw').value=genPw()};
+  $('#uf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.rpc('admin_create_user',{p_username:$('#nu').value,p_password:$('#npw').value,p_name:$('#nn').value,p_role:$('#nr').value});
+    if(error) return toast(error.message.includes('duplicate')?'اسم المستخدم موجود':error.message); await loadAll(); viewAdmin(); toast('تم إنشاء الحساب');};
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{
+    if(b.dataset.a==='sp'){const {error}=await sb.rpc('admin_set_active',{p_user:b.dataset.id,p_active:b.dataset.v==='1'}); if(error) return toast(error.message);}
+    else {const pw=genPw(); const {error}=await sb.rpc('admin_reset_password',{p_user:b.dataset.id,p_password:pw}); if(error) return toast(error.message); prompt('كلمة المرور المؤقتة الجديدة (سلّمها له):',pw);}
+    await loadAll(); viewAdmin();});
+}
+function viewMe(){
+  $('#main').innerHTML=`<div class="card"><h2>${esc(me.full_name||me.username)}</h2><div class="meta">@${esc(me.username)} · ${ROLE_NAMES[me.role]}</div>
+  <button class="btn" id="cp">تغيير كلمة المرور</button><button class="btn ghost" id="sy">مزامنة الآن</button><button class="btn red" id="lo">خروج</button>
+  <p class="hint">${VERSION_LABEL} · المراحل P06 إلى P11 حقولها من وضعنا وليست من تصميم كلود.</p></div>`;
+  $('#cp').onclick=()=>changePwScreen(false); $('#sy').onclick=async()=>{await syncOutbox();await loadAll();render();toast('تمت المزامنة')};
+  $('#lo').onclick=async()=>{ if(outbox().length&&!confirm('فيه تقارير لم تُرفع وهتضيع لو خرجت. تكمل؟')) return; localStorage.removeItem('dr-outbox');localStorage.removeItem('dr-cache');localStorage.removeItem('dr-me'); await sb.auth.signOut(); loginScreen();};
+}
+window.addEventListener('offline',()=>{if(me)render()}); window.addEventListener('online',()=>{if(me)render()});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+window.addEventListener('load',boot);
+</script></body></html>
