@@ -622,6 +622,13 @@ EN_DICT['بديل لـ Augering (Spread / Rock) · Alternative to Augering']='Al
 EN_DICT['بديل لـ Excavation (Drilled Pier) · Alternative to Excavation']='Alternative to Excavation (drilled pier)';
 EN_KEYS.length=0; Object.keys(EN_DICT).sort((a,b)=>b.length-a.length).forEach(k=>EN_KEYS.push(k));
 </script><script>const SB_URL='https://iaruphtfkudnfrmharfz.supabase.co', SB_KEY='sb_publishable_LnMovLjEwwbkXEooPfVyIg_mN8uhCKQ';
+const AR_NAMES={elyas:'الياس',ilyas:'الياس',malak:'مالك',malek:'مالك',tariq:'طارق',tarek:'طارق','mohamed mubarak':'محمد مبارك',mohamedmubarak:'محمد مبارك'};
+function whoLabel(){ if(typeof me==='undefined'||!me) return ''; if(me.role==='admin'||me.username==='admin') return LANG==='en'?'Admin':'الأدمن';
+  const raw=(me.full_name||me.username||'').trim(), key=raw.toLowerCase(), k2=(me.username||'').toLowerCase();
+  const ar=AR_NAMES[key]||AR_NAMES[k2]||AR_NAMES[key.split(' ')[0]]; const hasAr=/[\u0600-\u06FF]/.test(raw);
+  if(LANG==='en') return hasAr?(Object.keys(AR_NAMES).find(n=>AR_NAMES[n]===raw)?'Engr. '+raw:raw):'Engr. '+raw.replace(/\b\w/g,c=>c.toUpperCase());
+  return 'م. '+(hasAr?raw:(ar||raw)) }
+const _sl=setLang; setLang=function(l){ _sl(l); const w=document.getElementById('who'); if(w) w.textContent=whoLabel() };
 const VERSION='karim', VERSION_LABEL='نسخة كريم';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -713,7 +720,7 @@ function shell(){
   if(me.role==='admin') tabs.push(['admin','الإدارة','👥']);
   tabs.push(['me','حسابي','👤']);
   if(!tabs.find(t=>t[0]===state.tab)) state.tab='reports';
-  $('#app').innerHTML=`<header><b>التقرير اليومي</b><span class="ver">${VERSION_LABEL}</span><span id="net"></span></header><main id="main"></main>
+  $('#app').innerHTML=`<header><b>التقرير اليومي</b><span class="ver" id="who" data-nt>${whoLabel()}</span><span id="net"></span></header><main id="main"></main>
   <nav>${tabs.map(t=>`<button data-t="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('')}</nav>`;
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;render()});
   render();
