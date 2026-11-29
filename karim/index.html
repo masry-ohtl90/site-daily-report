@@ -397,7 +397,8 @@ const augF=[['leg','Leg','s',['A','B','C','D'],1],['diameter','القطر (mm)',
  FX('ftype','Foundation type','نوع الأساس (Augering)','Drilled Pier (Soil Pier/Pile Type)','PTS p109'),
  F('top1','Top 1.0 m of soil is not considered for capacity','اول 1 م من التربة لا تحسب للتحمل','fx',0,0,null,'PTS p110',{text:'Note only'}),NOTES.slice()];
 // ---- 8 Stubs and template
-const stubF=[['leg','Leg','s',['A','B','C','D'],1],['template_used','Template مستخدم','b',0,1],['stub_level','منسوب الـ Stub (mm)','n',0,1,null,null,{note:'Per approved drawing'}],
+const stubF=[S('legA','Leg A test','اختبار Leg A',['Pass','Fail','Not tested'],1),S('legB','Leg B test','اختبار Leg B',['Pass','Fail','Not tested'],1),S('legC','Leg C test','اختبار Leg C',['Pass','Fail','Not tested'],1),S('legD','Leg D test','اختبار Leg D',['Pass','Fail','Not tested'],1),
+ ['template_used','Template مستخدم','b',0,1],['stub_level','منسوب الـ Stub (mm)','n',0,1,null,null,{note:'Per approved drawing'}],
  ['leg_spacing','المسافة بين الـ Stubs (mm)','n',0,1,null,null,{note:'Per approved drawing'}],['plumb_ok','الرأسية (Verticality) مطابقة','b',0,1],['diag_diff','فرق القطرين (mm)','n',0,0],['survey_check','مراجعة المساح','b',0,0],
  B('fab_tpl','Template supplied by tower fabricator','Template من مصنع البرج',1,null,'PTS p125',{must:'yes',err:'Site-made steel templates are not acceptable (PTS p125)'}),
  T('lot','Stub batch / lot number','رقم الـ Lot',1,null,'PTS p72'),T('mill','Stub mill certificate','شهادة المصنع',0,null,'PTS p72'),
