@@ -483,6 +483,13 @@ const cpcF=[['leg','Leg','s',['A','B','C','D'],1],
  B('wx','Weather suitable (no sandstorm, wind, rain)','الطقس مناسب (لا عاصفة رملية او رياح او مطر)',1,null,'PTS p135'),
  B('defects','Defects (runs, pinholes, holidays) found','عيوب (سيلان او ثقوب)',1,null,'PTS p135'),
  B('gauge','Film thickness gauge calibrated','جهاز قياس السمك معاير',1,null,'PTS p137'),NOTES.slice()];
+// ---- Segregation (starting-point fields, to be confirmed by the user)
+const segF=base('P05',{keep:['members_pct','notes'],lab:{members_pct:['نسبة الأعضاء المفروزة (%)','Members segregated (%)']}}).concat([
+ B('seg_mir','Material received and checked against the packing list','استلام المواد ومطابقتها بقائمة التعبئة',1,null,null),
+ B('seg_sorted','Members sorted by tower type and section','فرز الأعضاء حسب نوع البرج والقطاع',1,null,null),
+ B('seg_marked','Sorted members marked and laid out for assembly','تعليم الأعضاء وترتيبها للتجميع',1,null,null),
+ B('seg_damaged','Damaged or missing members found','اعضاء تالفة أو ناقصة',1,null,null,{note:'If Yes, write details in Notes'}),
+ B('seg_ground','Members stored off the ground on supports','الأعضاء مخزنة على حوامل بعيدا عن الأرض',0,null,null)]);
 // ---- 12 Tower assembly
 const asmF=base('P05',{keep:['stage_today','method','members_pct','steel_erected','bolts_torqued','punch_open','notes'],opt:{stage_today:['Material Check','Sections Assembly','Bolt Tightening','Final Inspection & Punch List'],method:['Ground Assembly']},lab:{members_pct:['نسبة تجميع الأعضاء (%)','Members assembled (%)']}}).concat([
  B('mir','Mill certificates / MIR checked','فحص الـ MIR',1,null,'PTS p48'),
@@ -609,6 +616,7 @@ const ACTS=[
  mk('CONC','Conc','Concrete Work','أعمال الخرسانة',{f:concF}),
  mk('BKF','Bkf','Backfilling','الردم',{ours:1,f:bkfF}),
  mk('CPC','CPC','Concrete Protective Coating','الطلاء الواقى للخرسانة',{ours:1,f:cpcF,tag:'PTS p133-138'}),
+ mk('SEG','Seg','Segregation','الفرز',{f:segF}),
  mk('ASM','Asm','Tower Assembly','تجميع البرج',{f:asmF}),
  mk('ERECT','Erect','Tower Erection','تركيب البرج',{f:erectF}),
  mk('INS','Ins','Insulators Hanging','تعليق العوازل',{f:insF,rules:[insRule]}),
