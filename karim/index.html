@@ -25,6 +25,9 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #c9d2dc;border-ra
 .tg{font-weight:400;font-size:11px;color:#6b7a8a}
 
 .fxr{margin:8px 0;font-size:14px}.calc{background:#eef3f8;border-radius:8px;padding:8px;font-weight:700}.tb .trow{display:flex;gap:6px;margin:4px 0}.tb .trow input{min-width:0;flex:1}.accx .b{display:inline-block;margin-top:4px}.b.green{background:#e3f6e8;color:#1e7a3c}.b.red{background:#fdeaea;color:#c0392b}.accx .hint{margin-top:4px}
+
+.phs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pth{position:relative;width:64px;height:64px;border-radius:8px;background:#dfe6ee;overflow:hidden;display:inline-block}.pth img{width:100%;height:100%;object-fit:cover}.pth.pnone:after{content:'📷';position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.pdel{position:absolute;top:0;inset-inline-end:0;border:0;background:rgba(0,0,0,.6);color:#fff;width:22px;height:22px;font-size:15px;line-height:20px;padding:0}
+.camov{position:fixed;inset:0;background:#000;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center}.camov video{width:100%;flex:1;min-height:0;object-fit:cover}.camct{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 20px;background:#000}.shut{width:66px;height:66px;border-radius:50%;border:5px solid #fff;background:#e74c3c}.camn{color:#fff;min-width:44px;text-align:end}.camerr{color:#fff;padding:12px;text-align:center}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script>const EN_DICT={
 'نسخة كريم':'Karim version','التقرير اليومي':'Daily Report','خطوط النقل 380kV':'380kV Transmission Lines',
@@ -96,6 +99,7 @@ function initLang(){
   applyLang(document.body);
 }
 </script><script>Object.assign(EN_DICT,{
+'الصور (كاميرا فقط)':'Photos (camera only)','📷 التقاط صورة':'📷 Take photo','انتهيت':'Done','إغلاق':'Close','تعذر فتح الكاميرا. اسمح للمتصفح بالكاميرا من إعدادات الموقع، وافتح الرابط من Safari أو Chrome مباشرة.':'Could not open the camera. Allow camera access for this site in the browser settings, and open the link directly in Safari or Chrome.','فشل رفع صورة: ':'Photo upload failed: ',
 'نوع البرج (Tower type)':'Tower type','امتداد الجسم (Body extension, m)':'Body extension (m)','امتداد الأرجل (Leg extension, m) - الأساسى 6':'Leg extension (m), basic 6','سرعة الرياح (م/ث) (Wind speed)':'Wind speed (m/s)','الدائرة (Circuit)':'Circuit','ممثل الشركة (Company representative)':'Company representative','سرعة الرياح':'Wind speed','الدائرة':'Circuit','ممثل الشركة':'Company representative','نوع البرج:':'Tower type:','امتداد الجسم:':'Body extension:','امتداد الأرجل:':'Leg extension:','+ إضافة صف':'+ Add row',
 'تحديد مواقع الأبراج (Tower Spotting)':'Tower Spotting','حفر الاستكشاف (Borehole)':'Borehole','قياس المقاومة النوعية للتربة (ERT)':'ERT (soil resistivity)','طريق الوصول (Access Road)':'Access Road',
 'منصة البرج (Structure Pad)':'Structure Pad','الحفر (Excavation)':'Excavation','الحفر بالأوجر (Augering)':'Augering','الـ Stubs والـ Template (Stubs and Template)':'Stubs and Template','التأريض (Grounding)':'Grounding',
@@ -440,7 +444,7 @@ const ptestF=[S('ftype','Foundation type','نوع الأساس',['Drilled Pier (
  N('maxup','Max uplift load (kN)','أقصى Uplift (kN)',1,null,'PTS p113'),
  N('move','Uplift movement at 150% of max uplift (mm)','حركة الأساس عند 150% (مم)',1,null,'PTS p113',{max:20}),
  CALC('acc','Acceptance (movement <= 20 mm at 150%)','القبول (حركة <= 20 مم عند 150%)',pfCalc,'PTS p113',{note:'PTS text is not consistent between p113 procedure (up to 200% or 20 mm) and acceptance (<= 20 mm at 150% of max uplift). 150% is used. Ask SEC if needed.'}),
- N('photos','Photos taken at 50, 75, 100, 125, 150, 175, 200% (count)','عدد الصور عند 50..200%',0,null,'PTS p114',{note:'Photos are kept outside the app for now'}),
+ /*PH*/N('photos','Photos taken at 50, 75, 100, 125, 150, 175, 200% (count)','عدد الصور عند 50..200%',0,null,'PTS p114',{note:'Photos are kept outside the app for now'}),
  B('rep4','Report issued (4 copies)','التقرير صدر (4 نسخ)',0,null,'PTS p114'),
  S('repacc','Report accepted by Company','التقرير مقبول',['Pending','Accepted','Rejected'],1,null,'PTS p114'),NOTES.slice()];
 // ---- B2 Full-scale tower test
@@ -617,10 +621,50 @@ const ACTS=[
 ];
 ACTS.forEach(a=>{ a.f=fin(a.f) });
 const actDef=k=>ACTS.find(a=>a.k===k)||{k,n:k,f:[]};
-const actFields=a=>a.f||[];
+const actFields=a=>(a.f||[]).filter(f=>f[0]!=='photos'&&f[0]!=='thph');
 EN_DICT['بديل لـ Augering (Spread / Rock) · Alternative to Augering']='Alternative to Augering (spread / rock)';
 EN_DICT['بديل لـ Excavation (Drilled Pier) · Alternative to Excavation']='Alternative to Excavation (drilled pier)';
 EN_KEYS.length=0; Object.keys(EN_DICT).sort((a,b)=>b.length-a.length).forEach(k=>EN_KEYS.push(k));
+</script><script>/* Photos: live camera only, max 10 per activity, compressed, offline queue (IndexedDB), private Supabase bucket */
+const PH_MAX=10, PH_BUCKET='dr-photos';
+const phDB=()=>new Promise((res,rej)=>{const q=indexedDB.open('dr-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('q',{keyPath:'id'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const phTx=async(mode,fn)=>{const db=await phDB();return new Promise((res,rej)=>{const t=db.transaction('q',mode),s=t.objectStore('q');const r=fn(s);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})};
+const phPut=rec=>phTx('readwrite',s=>s.put(rec)), phGet=id=>phTx('readonly',s=>s.get(id)), phDel=id=>phTx('readwrite',s=>s.delete(id)), phAll=()=>phTx('readonly',s=>s.getAll());
+const phSigned={};
+async function phUrl(p){ try{ const rec=await phGet(p.id); if(rec&&rec.blob) return URL.createObjectURL(rec.blob);}catch(e){}
+  if(!online()||!sb) return null; if(phSigned[p.path]) return phSigned[p.path];
+  const {data,error}=await sb.storage.from(PH_BUCKET).createSignedUrl(p.path,3600); if(error||!data) return null; return phSigned[p.path]=data.signedUrl; }
+async function syncPhotos(){ if(!online()||!sb) return; let all=[]; try{all=await phAll()}catch(e){return}
+  for(const rec of all){ const {error}=await sb.storage.from(PH_BUCKET).upload(rec.path,rec.blob,{contentType:'image/jpeg',upsert:true});
+    if(!error||/exists|Duplicate/i.test(error.message||'')) await phDel(rec.id); else {toast('فشل رفع صورة: '+error.message);break} } }
+function phThumbs(list,del){ return (list||[]).map((p,n)=>`<span class="pth"><img data-pp="${esc(p.id)}" data-pq="${esc(p.path)}" alt="">${del?`<button type="button" class="pdel" data-pd="${n}">×</button>`:''}</span>`).join('') }
+function photoBlockHTML(i,j,a){ const n=(a.photos||[]).length;
+  return `<div class="ph" data-ph="${i}.${j}"><label>الصور (كاميرا فقط)</label><div class="phs">${phThumbs(a.photos,true)}</div>
+  <button type="button" class="btn blue small" data-pc="${i}.${j}" ${n>=PH_MAX?'disabled':''}>📷 التقاط صورة (${n}/${PH_MAX})</button></div>` }
+function photoDetailHTML(a){ return (a.photos&&a.photos.length)?`<div class="ph"><div class="phs">${phThumbs(a.photos,false)}</div></div>`:'' }
+async function phHydrate(root){ const imgs=[...(root||document).querySelectorAll('img[data-pp]:not([src])')];
+  for(const im of imgs){ const u=await phUrl({id:im.dataset.pp,path:im.dataset.pq}); if(u){im.src=u; im.onclick=()=>phView(u)} else im.parentElement.classList.add('pnone') } }
+function phView(u){ const o=document.createElement('div'); o.className='camov'; o.innerHTML=`<img src="${u}" style="max-width:100%;max-height:80%"><button class="btn" type="button">إغلاق</button>`; o.onclick=()=>o.remove(); document.body.appendChild(o) }
+const phNow=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function phGps(){ return new Promise(res=>{ if(!navigator.geolocation) return res(null); let done=0; const f=v=>{if(!done){done=1;res(v)}}; setTimeout(()=>f(null),3000);
+  try{navigator.geolocation.getCurrentPosition(p=>f({lat:+p.coords.latitude.toFixed(5),lon:+p.coords.longitude.toFixed(5)}),()=>f(null),{timeout:2500,maximumAge:60000})}catch(e){f(null)} }) }
+/* openCamera(label, getCount, onShot) - onShot(photoMeta) after saving; returns when closed */
+function openCamera(opts){ return new Promise(async resolve=>{
+  const o=document.createElement('div'); o.className='camov'; o.innerHTML=`<video playsinline muted autoplay></video><div class="camerr"></div><div class="camct"><button type="button" class="btn ghost" data-x>انتهيت</button><button type="button" class="shut" data-s aria-label="shutter"></button><span class="camn"></span></div>`;
+  document.body.appendChild(o); const v=o.querySelector('video'), er=o.querySelector('.camerr'), cn=o.querySelector('.camn'); let st=null;
+  const close=()=>{ if(st) st.getTracks().forEach(t=>t.stop()); o.remove(); resolve() }; const cnt=()=>{cn.textContent=opts.getCount()+'/'+PH_MAX};
+  o.querySelector('[data-x]').onclick=close; cnt();
+  try{ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error('nocam'); st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}},audio:false}); v.srcObject=st; await v.play().catch(()=>{}) }
+  catch(e){ er.textContent=tr('تعذر فتح الكاميرا. اسمح للمتصفح بالكاميرا من إعدادات الموقع، وافتح الرابط من Safari أو Chrome مباشرة.'); }
+  let busy=0; o.querySelector('[data-s]').onclick=async()=>{ if(busy||!st||opts.getCount()>=PH_MAX) return; busy=1;
+    try{ const w=v.videoWidth,h=v.videoHeight; if(!w){busy=0;return} const sc=Math.min(1,1280/Math.max(w,h)), cw=Math.round(w*sc), ch=Math.round(h*sc);
+      const c=document.createElement('canvas'); c.width=cw; c.height=ch; const x=c.getContext('2d'); x.drawImage(v,0,0,cw,ch);
+      const g=await phGps(); const txt=phNow()+(g?'  '+g.lat+', '+g.lon:'')+(opts.stamp?'  '+opts.stamp:'');
+      const fs=Math.max(14,Math.round(cw/42)); x.font='bold '+fs+'px sans-serif'; x.fillStyle='rgba(0,0,0,.55)'; x.fillRect(0,ch-fs*1.8,cw,fs*1.8); x.fillStyle='#fff'; x.textBaseline='middle'; x.fillText(txt,fs*.6,ch-fs*.9);
+      const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.72)); const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+      const path=opts.dir+'/'+id+'.jpg'; await phPut({id,path,blob}); opts.onShot({id,path,ts:new Date().toISOString(),gps:g||undefined,kb:Math.round(blob.size/1024)}); cnt();
+      o.style.outline='6px solid #fff'; setTimeout(()=>o.style.outline='',120); }catch(e){ er.textContent=String(e.message||e) } busy=0 } }) }
+let _phT; new MutationObserver(()=>{clearTimeout(_phT);_phT=setTimeout(()=>phHydrate(document),120)}).observe(document.documentElement,{childList:true,subtree:true});
 </script><script>const SB_URL='https://iaruphtfkudnfrmharfz.supabase.co', SB_KEY='sb_publishable_LnMovLjEwwbkXEooPfVyIg_mN8uhCKQ';
 const AR_NAMES={elyas:'الياس',ilyas:'الياس',malak:'مالك',malek:'مالك',tariq:'طارق',tarek:'طارق','mohamed mubarak':'محمد مبارك',mohamedmubarak:'محمد مبارك'};
 function whoLabel(){ if(typeof me==='undefined'||!me) return ''; if(me.role==='admin'||me.username==='admin') return LANG==='en'?'Admin':'الأدمن';
@@ -706,7 +750,7 @@ function allReports(){
   return [...ob.map(x=>({...x,_pending:true})),...state.reports.filter(x=>!ids.has(x.id))];
 }
 async function syncOutbox(){
-  if(!online()||!sb) return; let ob=outbox(); if(!ob.length) return;
+  if(!online()||!sb) return; try{await syncPhotos()}catch(e){} let ob=outbox(); if(!ob.length) return;
   let ok=0;
   for(const r of ob){ const row={...r}; delete row._pending;
     const {error}=await sb.from('reports').upsert(row); if(!error){ok++;ob=ob.filter(x=>x.id!==r.id);LS.set('dr-outbox',ob)} else {toast('فشل رفع تقرير: '+error.message);break}
@@ -791,7 +835,7 @@ function viewForm(existing){
       <label>امتداد الأرجل (Leg extension, m) - الأساسى 6</label><select id="tl${i}"><option value="">—</option>${['2','4','6','8'].map(x=>`<option ${x===t.leg?'selected':''}>${x}</option>`).join('')}</select>
       <label>نوع الأساس (Foundation Type) <small class="tg">[PTS p109]</small></label><select id="tf${i}"><option value="">—</option>${FOUND.map(x=>`<option ${x===t.found?'selected':''}>${x}</option>`).join('')}</select>
       ${t.acts.length?t.acts.map((a,j)=>{const d=actDef(a.k), fl=actFields(d), ctl=new Set(fl.filter(g=>g[5]).map(g=>g[5][0]));
-        return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}${d.tag?`<span class="b gray">${d.tag}</span>`:''}<button type="button" class="btn small ghost" data-ra="${i}.${j}">حذف</button></div>${fl.filter(f=>fvis(f,a.d)).map(f=>fieldHTML(f,a.d[f[0]],P(i,j),ctl)).join('')}</div>`}).join(''):'<div class="hint">لسه مفيش أنشطة فى البرج ده</div>'}
+        return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}${d.tag?`<span class="b gray">${d.tag}</span>`:''}<button type="button" class="btn small ghost" data-ra="${i}.${j}">حذف</button></div>${fl.filter(f=>fvis(f,a.d)).map(f=>fieldHTML(f,a.d[f[0]],P(i,j),ctl)).join('')}${photoBlockHTML(i,j,a)}</div>`}).join(''):'<div class="hint">لسه مفيش أنشطة فى البرج ده</div>'}
       <button type="button" class="btn blue" data-aa="${i}">+ إضافة نشاط</button></div>`).join('');
     $('#main').innerHTML=`<div class="card"><h2>${existing?'تعديل التقرير':'تقرير يومي جديد'}</h2>
     <label>اسم المشروع <em>*</em></label><input id="h_project" value="${esc(h.project)}">
@@ -839,6 +883,9 @@ function viewForm(existing){
   M.onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
     if(b.id==='bs') return save('draft'); if(b.id==='bsub') return save('submitted'); if(b.id==='bx') return viewDetail(r.id);
     collect();
+    if(b.dataset.pc){ const [i,j]=b.dataset.pc.split('.').map(Number); const a=D.towers[i].acts[j]; a.photos=a.photos||[];
+      openCamera({dir:me.id+'/'+r.id,stamp:(D.towers[i].no||'')+' '+actDef(a.k).k,getCount:()=>a.photos.length,onShot:p=>a.photos.push(p)}).then(()=>{collect();draw()}); return }
+    if(b.dataset.pd!==undefined){ const bl=b.closest('[data-ph]'); const [i,j]=bl.dataset.ph.split('.').map(Number); const a=D.towers[i].acts[j]; const p=a.photos.splice(+b.dataset.pd,1)[0]; if(p) phDel(p.id).catch(()=>{}); draw(); return }
     if(b.dataset.tr){ const tb=$('#'+b.dataset.tr); const m=b.dataset.tr.match(/^t(\d+)a(\d+)_(.+)$/); const a=D.towers[+m[1]].acts[+m[2]]; const f=actFields(actDef(a.k)).find(g=>g[0]===m[3]); a.d[m[3]]=[...(a.d[m[3]]||[]),f[7].cols.map(()=>'')]; draw(); return }
     if(b.dataset.at){D.towers.push({no:'',acts:[]})}
     else if(b.dataset.rt!==undefined){ if(!confirm(tr('حذف البرج؟'))) return; D.towers.splice(+b.dataset.rt,1); if(!D.towers.length) D.towers.push({no:'',acts:[]}) }
@@ -859,7 +906,7 @@ function viewDetail(id){
   const hdr=[['المشروع',H.project,1],['الطقس',H.weather],['درجة الحرارة',H.temp],['سرعة الرياح',H.wind],['الدائرة',H.circuit],['ممثل الشركة',H.company_rep,1],['المهندس',H.eng_name,1],['رقم الملف',H.eng_file,1],['المقاول',H.contractor,1]].filter(x=>x[1]!==undefined&&x[1]!=='').map(x=>`<tr><td>${x[0]}</td><td ${x[2]?'data-nt':''}>${esc(x[1])}</td></tr>`).join('');
   $('#main').innerHTML=`<div class="card"><div class="row"><h2>${esc(H.project||'—')}</h2>${stBadge(r)}</div><div class="meta">${esc(r.report_date)}${author?' · <span data-nt>'+esc(author.full_name||author.username)+'</span>':''}</div>
   <table class="kv"><tr><td>التاريخ</td><td>${esc(r.report_date)}</td></tr>${hdr}</table>${r.no_activity?'<p>لا يوجد نشاط اليوم.</p>':''}</div>`+
-  (r.data.towers||[]).filter(t=>t.acts.length).map(t=>`<div class="card"><h2>برج <span data-nt>${esc(t.no)}</span></h2>${t.ttype?`<div class="meta">نوع البرج: ${esc(t.ttype)} · امتداد الجسم: ${esc(t.body||'-')} · امتداد الأرجل: ${esc(t.leg||'-')}</div>`:''}${t.found?`<div class="meta">نوع الأساس: ${esc(t.found)}</div>`:''}${t.acts.map(a=>{const d=actDef(a.k);return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}${d.tag?`<span class="b gray">${d.tag}</span>`:''}</div><table class="kv">${kvrows(actFields(d),a.d)}</table></div>`}).join('')}</div>`).join('')+
+  (r.data.towers||[]).filter(t=>t.acts.length).map(t=>`<div class="card"><h2>برج <span data-nt>${esc(t.no)}</span></h2>${t.ttype?`<div class="meta">نوع البرج: ${esc(t.ttype)} · امتداد الجسم: ${esc(t.body||'-')} · امتداد الأرجل: ${esc(t.leg||'-')}</div>`:''}${t.found?`<div class="meta">نوع الأساس: ${esc(t.found)}</div>`:''}${t.acts.map(a=>{const d=actDef(a.k);return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}${d.tag?`<span class="b gray">${d.tag}</span>`:''}</div><table class="kv">${kvrows(actFields(d),a.d)}</table>${photoDetailHTML(a)}</div>`}).join('')}</div>`).join('')+
   `<div class="card">${r.review_comment?`<div class="note">تعليق المدير: <span data-nt>${esc(r.review_comment)}</span></div>`:''}
   ${canEdit?'<button class="btn" id="ed">تعديل</button>':''}
   ${canReview?'<label>تعليق (إلزامي عند الرفض)</label><textarea id="rc" rows="2"></textarea><button class="btn green" id="ap">اعتماد</button><button class="btn red" id="rj">رفض</button>':''}
