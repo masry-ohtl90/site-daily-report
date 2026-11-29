@@ -284,7 +284,7 @@ const ROLE_NAMES={civil:'مهندس مدني',ee:'مهندس كهرباء',pm:'�
 // tag: 'PTS pN' | 'Deck' (shown as SEC standard (deck)) | 'practical'.  x: {min,max,range,eq,note,must,err,cmp,text,fn,cols}
 const ST=['Sand','Silty Sand','Clay','Gravel','Weathered Rock','Hard Rock','Saline/Sabkha','Mixed'];
 const FOUND=['Drilled Pier','Spread','Rock Anchor','Rock Pier','Driven Pile'];
-const TOWER_TYPES=['F FAMILY','TC Gantry','Underbass','Overbass'];
+const TOWER_TYPES=['F-AN3','F-SA10','F-MA35','F-TR3','F-LA60','FDE-30','FHA-90','FT-2','TC Gantry','Underbass','Overbass'];
 const WEATHER=['صافي','غائم جزئيا','غائم','غبار','رياح قوية','حر شديد','مطر','ضباب'];
 const F=(k,en,ar,t,o,r,w,tag,x)=>{ if(ar&&en) EN_DICT[ar]=en; return ['n_'+k,ar||en,t,o||0,r?1:0,w||null,tag||null,x||null]; };
 const B=(k,en,ar,r,w,tag,x)=>F(k,en,ar,'b',0,r,w,tag,Object.assign({cmp:1},x||{}));
