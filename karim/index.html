@@ -28,6 +28,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #c9d2dc;border-ra
 
 .phs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pth{position:relative;width:64px;height:64px;border-radius:8px;background:#dfe6ee;overflow:hidden;display:inline-block}.pth img{width:100%;height:100%;object-fit:cover}.pth.pnone:after{content:'📷';position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.pdel{position:absolute;top:0;inset-inline-end:0;border:0;background:rgba(0,0,0,.6);color:#fff;width:22px;height:22px;font-size:15px;line-height:20px;padding:0}
 .camov{position:fixed;inset:0;background:#000;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center}.camov video{width:100%;flex:1;min-height:0;object-fit:cover}.camct{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 20px;background:#000}.shut{width:66px;height:66px;border-radius:50%;border:5px solid #fff;background:#e74c3c}.camn{color:#fff;min-width:44px;text-align:end}.camerr{color:#fff;padding:12px;text-align:center}
+@media print{header,nav,#toast,#langbtn,.chips,button,.btn,.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;margin-bottom:8px}.pth{width:46%;height:auto;aspect-ratio:4/3;margin:1%;break-inside:avoid}.pth img{width:100%;height:100%;object-fit:contain}.pdel{display:none!important}}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script>const EN_DICT={
 'نسخة كريم':'Karim version','التقرير اليومي':'Daily Report','خطوط النقل 380kV':'380kV Transmission Lines',
@@ -796,13 +797,15 @@ function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===state.tab));
   ({reports:viewReports,new:()=>viewForm(),towers:viewTowers,admin:viewAdmin,me:viewMe})[state.tab]();
 }
-const stBadge=r=>{const m={draft:['مسودة','gray'],submitted:['مُرسل','blue'],approved:['معتمد','green'],rejected:['مرفوض','red']}[r.status]||['',''];return `<span class="b ${m[1]}">${m[0]}</span>`+(r._pending?'<span class="b amber">لم يُرفع</span>':'')};
+const stBadge=r=>{const m={draft:['مسودة','gray'],submitted:['مُرسل','blue'],approved:['معتمد','green'],rejected:['مرفوض','red']}[r.status]||['',''];return `<span class="b ${m[1]}">${m[0]}</span>`+(r.data&&r.data.edited&&r.status!=='draft'?'<span class="b amber">عُدّل بعد الإرسال</span>':'')+(r.data&&r.data.incomplete&&r.status==='submitted'?'<span class="b gray">ناقص '+r.data.incomplete+'</span>':'')+(r._pending?'<span class="b amber">لم يُرفع</span>':'')};
 function viewReports(){
-  const f=state.filter, list=allReports().filter(r=>f==='all'||r.status===f||(f==='mine'&&r.author===me.id));
+  const f=state.filter, list=allReports().filter(r=>f==='all'||r.status===f||(f==='mine'&&r.author===me.id)||(f==='edited'&&r.data&&r.data.edited));
+  const seen=LS.get('dr-seen',{}); const unseen=me.role==='pm'?allReports().filter(r=>r.status==='submitted'&&r.data&&r.data.edited&&(seen[r.id]||'')<r.data.edited.last_at).length:0;
   const names=Object.fromEntries(state.users.map(u=>[u.id,u.full_name||u.username]));
-  $('#main').innerHTML=`<div class="chips">${[['all','الكل'],['mine','تقاريري'],['draft','مسودات'],['submitted','مُرسلة'],['approved','معتمدة'],['rejected','مرفوضة']].map(c=>`<button class="chip ${f===c[0]?'on':''}" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>`+
+  $('#main').innerHTML=(unseen?`<div class="note" id="edban">⚠️ ${unseen} تقرير اتعدّل بعد الإرسال ومتراجعتوش (اضغط للعرض)</div>`:'')+`<div class="chips">${[['all','الكل'],['mine','تقاريري'],['draft','مسودات'],['submitted','مُرسلة'],['approved','معتمدة'],['rejected','مرفوضة'],['edited','معدّلة بعد الإرسال']].map(c=>`<button class="chip ${f===c[0]?'on':''}" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>`+
   (list.length?list.map(r=>`<div class="card tap" data-id="${r.id}"><div class="row"><b>${actTitle(r)}</b>${stBadge(r)}</div><div class="meta">${actMeta(r)}</div></div>`).join(''):'<div class="empty">مفيش تقارير هنا.</div>');
   document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{state.filter=b.dataset.f;viewReports()});
+  const eb=$('#edban'); if(eb) eb.onclick=()=>{state.filter='edited';viewReports()};
   document.querySelectorAll('.card.tap').forEach(c=>c.onclick=()=>viewDetail(c.dataset.id));
 }
 const tagTxt=t=>t==='Deck'?'SEC standard (deck)':t;
@@ -878,21 +881,22 @@ function viewForm(existing){
   const save=async status=>{ collect(); const h=D.header, na=r.no_activity; const err=m=>{$('#ferr').textContent=tr(m)};
     D.towers=D.towers.filter(t=>t.no.trim()||t.acts.length); if(!D.towers.length&&!na) D.towers=[{no:'',acts:[]}];
     if(!na){ if(!D.towers.some(t=>t.no.trim()&&t.acts.length)) return err('أضف برج ونشاط واحد على الأقل'); if(D.towers.some(t=>!t.no.trim())) return err('اكتب رقم البرج لكل برج'); }
-    if(status==='submitted'){
-      if(!na){ const bad=[]; D.towers.forEach(t=>{ if(!t.ttype) bad.push(t.no+': Tower type'); t.acts.forEach(a=>{const d=actDef(a.k); actFields(d).forEach(f=>{const x=f[7]||{}; if(!fvis(f,a.d)) return; const v=a.d[f[0]];
-          if(x.must&&v!==undefined&&v!==''&&v!==x.must) bad.push(t.no+': '+x.err);
-          if(x.cmp&&v==='no'&&!String(a.d.notes||'').trim()) bad.push(t.no+': '+f[1]+' = No, notes required')});
-          (d.rules||[]).forEach(rl=>{const m=rl(a.d); if(m) bad.push(t.no+': '+m)})}) });
-        if(!h.circuit) bad.unshift('Circuit'); if(bad.length) return err(bad.slice(0,3).join(' | ')) }
-      if(!h.project.trim()||!h.eng_name.trim()||!h.eng_file.trim()||!h.contractor.trim()) return err('اكتب اسم المشروع واسم المهندس ورقم الملف واسم المقاول');
-      if(!na){ const miss=[]; D.towers.forEach(t=>t.acts.forEach(a=>actFields(actDef(a.k)).forEach(f=>{if(fmiss(f,a.d)) miss.push(t.no+': '+f[1])}))); if(miss.length) return err('ناقص: '+miss.slice(0,4).join('، ')+(miss.length>4?' ...':'')); }
-    }
+    const wasSub=!!existing&&existing.status==='submitted'; if(wasSub) status='submitted';
+    let warn=0;
+    if(status==='submitted'&&!na){ const bad=[]; D.towers.forEach(t=>{ if(!t.ttype) bad.push(1); t.acts.forEach(a=>{const d=actDef(a.k); actFields(d).forEach(f=>{const x=f[7]||{}; if(!fvis(f,a.d)) return; const v=a.d[f[0]];
+          if(x.must&&v!==undefined&&v!==''&&v!==x.must) bad.push(1);
+          if(x.cmp&&v==='no'&&!String(a.d.notes||'').trim()) bad.push(1);
+          if(fmiss(f,a.d)) bad.push(1)});
+          (d.rules||[]).forEach(rl=>{let m=null; try{m=rl(a.d)}catch(e){} if(m) bad.push(1)})}) });
+      if(!h.circuit) bad.push(1); if(!h.project.trim()||!h.eng_name.trim()||!h.eng_file.trim()||!h.contractor.trim()) bad.push(1); warn=bad.length; }
+    D.incomplete=status==='submitted'?warn:0;
+    if(wasSub){ const E=D.edited||{count:0,history:[]}; E.count=(E.count||0)+1; E.last_at=new Date().toISOString(); E.by=me.full_name||me.username; E.history=(E.history||[]).concat([{at:E.last_at,by:E.by}]).slice(-20); D.edited=E; }
     LS.set('dr-project',h.project); LS.set('dr-efile',h.eng_file); LS.set('dr-contractor',h.contractor);
     const nos=D.towers.map(t=>t.no.trim()).filter(Boolean);
     const row={id:r.id,report_no:r.report_no||null,report_date:r.report_date,author:r.author||me.id,stage:'DR',tower_no:nos.join(', ')||null,no_activity:na,data:D,status,app_version:VERSION,updated_at:new Date().toISOString()};
     const ob=outbox().filter(x=>x.id!==row.id); ob.push(row); LS.set('dr-outbox',ob);
     state.tab='reports'; shell(); await syncOutbox(); render();
-    toast(online()?'تم الحفظ':'اتحفظ على الجهاز، هيترفع مع أول نت');};
+    toast(!online()?'اتحفظ على الجهاز، هيترفع مع أول نت':wasSub?'تم حفظ التعديل وعلّمنا التقرير للمدير "معدّل بعد الإرسال"':(status==='submitted'&&warn?'اتبعت للمدير. فيه '+warn+' بند ناقص أو محتاج مراجعة':'تم الحفظ'));};
   const refreshAcc=()=>{ collect(); D.towers.forEach((t,i)=>t.acts.forEach((a,j)=>{ const fl=actFields(actDef(a.k));
       fl.forEach(f=>{ if(f[2]==='c'&&f[7]&&f[7].fn){ let v=null; try{v=f[7].fn(a.d)}catch(e){} a.d[f[0]]=v===null||v===undefined?'':v;
           const cv=$('#cv_'+P(i,j)+f[0]); if(cv) cv.textContent=(typeof v==='string'&&v)?tr(v):(v===null||v===undefined||v===''?'—':v)} });
@@ -923,18 +927,22 @@ const actMeta=r=>r.stage==='DR'?`${esc(r.report_date)} · ${(r.data.towers||[]).
 function viewDetail(id){
   const r=allReports().find(x=>x.id===id); if(!r) return viewReports(); if(r.stage!=='DR') return viewDetailOld(id);
   const H=r.data.header||{}, author=state.users.find(u=>u.id===r.author), mine=r.author===me.id;
-  const canEdit=mine&&['draft','rejected'].includes(r.status)&&ROLE_STAGES[me.role].length, canReview=me.role==='pm'&&r.status==='submitted'&&!r._pending;
+  if(me.role==='pm'&&r.data.edited){ const sn=LS.get('dr-seen',{}); sn[r.id]=r.data.edited.last_at; LS.set('dr-seen',sn); }
+  const editNote=r.data.edited?`<div class="note">✏️ اتعدّل بعد الإرسال ${r.data.edited.count} مرة. آخر تعديل: ${esc(new Date(r.data.edited.last_at).toLocaleString())} بواسطة <span data-nt>${esc(r.data.edited.by||'')}</span></div>`:'';
+  const canEdit=mine&&['draft','rejected','submitted'].includes(r.status)&&ROLE_STAGES[me.role].length, canReview=me.role==='pm'&&r.status==='submitted'&&!r._pending;
   const kvrows=(fl,d)=>fl.filter(f=>f[2]!=='fx'&&d[f[0]]!==undefined&&d[f[0]]!==''&&!(Array.isArray(d[f[0]])&&!d[f[0]].length)).map(f=>{let v=d[f[0]];if(f[2]==='b')v=v==='yes'?'نعم':'لا';if(f[2]==='tb')v=v.map(r=>r.join(' / ')).join('\n');else if(Array.isArray(v))v=v.join('، ');return `<tr><td>${esc(f[1])}</td><td ${['t','ta','n','d'].includes(f[2])?'data-nt':''}>${esc(v)}</td></tr>`}).join('');
   const hdr=[['المشروع',H.project,1],['الطقس',H.weather],['درجة الحرارة',H.temp],['سرعة الرياح',H.wind],['الدائرة',H.circuit],['ممثل الشركة',H.company_rep,1],['المهندس',H.eng_name,1],['رقم الملف',H.eng_file,1],['المقاول',H.contractor,1]].filter(x=>x[1]!==undefined&&x[1]!=='').map(x=>`<tr><td>${x[0]}</td><td ${x[2]?'data-nt':''}>${esc(x[1])}</td></tr>`).join('');
   $('#main').innerHTML=`<div class="card"><div class="row"><h2>${esc(H.project||'—')}</h2>${stBadge(r)}</div><div class="meta">${esc(r.report_date)}${author?' · <span data-nt>'+esc(author.full_name||author.username)+'</span>':''}</div>
   <table class="kv"><tr><td>التاريخ</td><td>${esc(r.report_date)}</td></tr>${hdr}</table>${r.no_activity?'<p>لا يوجد نشاط اليوم.</p>':''}</div>`+
   (r.data.towers||[]).filter(t=>t.acts.length).map(t=>`<div class="card"><h2>برج <span data-nt>${esc(t.no)}</span></h2>${t.ttype?`<div class="meta">نوع البرج: ${esc(t.ttype)} · امتداد الجسم: ${esc(t.body||'-')} · امتداد الأرجل: ${esc(t.leg||'-')}</div>`:''}${t.found?`<div class="meta">نوع الأساس: ${esc(t.found)}</div>`:''}${t.acts.map(a=>{const d=actDef(a.k);return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}${d.tag?`<span class="b gray">${d.tag}</span>`:''}</div><table class="kv">${kvrows(actFields(d),a.d)}</table>${photoDetailHTML(a)}</div>`}).join('')}</div>`).join('')+
-  `<div class="card">${r.review_comment?`<div class="note">تعليق المدير: <span data-nt>${esc(r.review_comment)}</span></div>`:''}
-  ${canEdit?'<button class="btn" id="ed">تعديل</button>':''}
+  `<div class="card">${editNote}${r.data.incomplete&&r.status==='submitted'?'<div class="note">فيه '+r.data.incomplete+' بند ناقص أو محتاج مراجعة وقت الإرسال</div>':''}${r.review_comment?`<div class="note">تعليق المدير: <span data-nt>${esc(r.review_comment)}</span></div>`:''}
+  ${canEdit?'<button class="btn" id="ed">'+(r.status==='submitted'?'تعديل (المدير هيتعلّم له التعديل)':'تعديل')+'</button>':''}
+  ${r.status!=='draft'?'<button class="btn blue" id="pdf">📄 تصدير PDF (حفظ نسخة)</button>':''}
   ${canReview?'<label>تعليق (إلزامي عند الرفض)</label><textarea id="rc" rows="2"></textarea><button class="btn green" id="ap">اعتماد</button><button class="btn red" id="rj">رفض</button>':''}
   <button class="btn ghost" id="bk">رجوع</button></div>`;
   $('#bk').onclick=()=>{state.tab='reports';render()};
   if(canEdit) $('#ed').onclick=()=>{state.tab='new';shell();viewForm(r)};
+  const pb=$('#pdf'); if(pb) pb.onclick=async()=>{ toast('بجهز التقرير للـ PDF...'); await phHydrate(document); await Promise.all([...document.querySelectorAll('img[data-pp]')].map(im=>im.complete?1:new Promise(z=>{im.onload=im.onerror=z;setTimeout(z,6000)}))); const t0=document.title; document.title='DailyReport_'+(r.report_date||'')+'_'+((H.project||'').replace(/[^A-Za-z0-9]+/g,'_')||'report'); const done=()=>{document.title=t0;window.removeEventListener('afterprint',done)}; window.addEventListener('afterprint',done); window.print(); };
   const review=async st=>{ const c=$('#rc').value.trim(); if(st==='rejected'&&!c) return toast('اكتب سبب الرفض');
     const {error}=await sb.from('reports').update({status:st,review_comment:c||null,reviewed_by:me.id,updated_at:new Date().toISOString()}).eq('id',r.id);
     if(error) return toast(error.message); await loadAll(); state.tab='reports'; render(); toast(st==='approved'?'تم الاعتماد':'تم الرفض');};
@@ -944,12 +952,12 @@ function viewDetailOld(id){
   const r=allReports().find(x=>x.id===id); if(!r) return viewReports(); const S=STAGES[r.stage];
   const author=state.users.find(u=>u.id===r.author); 
   const rows=S.f.filter(f=>r.data&&r.data[f[0]]!==undefined&&r.data[f[0]]!==''&&!(Array.isArray(r.data[f[0]])&&!r.data[f[0]].length)).map(f=>{let v=r.data[f[0]];if(f[2]==='b')v=v==='yes'?'نعم':'لا';if(f[2]==='tb')v=v.map(r=>r.join(' / ')).join('\n');else if(Array.isArray(v))v=v.join('، ');return `<tr><td>${esc(f[1])}</td><td ${['t','ta','n','d'].includes(f[2])?'data-nt':''}>${esc(v)}</td></tr>`}).join('');
-  const mine=r.author===me.id, canEdit=mine&&['draft','rejected'].includes(r.status)&&ROLE_STAGES[me.role].includes(r.stage);
+  const mine=r.author===me.id, canEdit=mine&&['draft','rejected','submitted'].includes(r.status)&&ROLE_STAGES[me.role].includes(r.stage);
   const canReview=me.role==='pm'&&r.status==='submitted'&&!r._pending;
   $('#main').innerHTML=`<div class="card"><div class="row"><h2>${esc(S.name)}</h2>${stBadge(r)}</div><div class="meta">${esc(r.report_date)} · برج ${esc(r.tower_no||'—')}${author?' · <span data-nt>'+esc(author.full_name||author.username)+'</span>':''}</div>
   ${r.no_activity?'<p>لا يوجد نشاط اليوم.</p>':''}<table class="kv">${rows}</table>
   ${r.review_comment?`<div class="note">تعليق المدير: <span data-nt>${esc(r.review_comment)}</span></div>`:''}
-  ${canEdit?'<button class="btn" id="ed">تعديل</button>':''}
+  ${canEdit?'<button class="btn" id="ed">'+(r.status==='submitted'?'تعديل (المدير هيتعلّم له التعديل)':'تعديل')+'</button>':''}
   ${canReview?'<label>تعليق (إلزامي عند الرفض)</label><textarea id="rc" rows="2"></textarea><button class="btn green" id="ap">اعتماد</button><button class="btn red" id="rj">رفض</button>':''}
   <button class="btn ghost" id="bk">رجوع</button></div>`;
   $('#bk').onclick=()=>{state.tab='reports';render()};
