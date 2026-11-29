@@ -831,8 +831,8 @@ function viewForm(existing){
     const towersHTML=D.towers.map((t,i)=>`<div class="card"><div class="row"><b>برج ${i+1}</b><button type="button" class="btn small ghost" data-rt="${i}">حذف البرج</button></div>
       <label>رقم البرج <em>*</em></label><input id="tn${i}" list="tl" value="${esc(t.no)}" placeholder="مثال: T-012">
       <label>نوع البرج (Tower type) <em>*</em></label><select id="tt${i}"><option value="">—</option>${TOWER_TYPES.map(x=>`<option ${x===t.ttype?'selected':''}>${x}</option>`).join('')}</select>
-      <label>امتداد الجسم (Body extension, m)</label><select id="tb${i}"><option value="">—</option>${['None','6','12'].map(x=>`<option ${x===t.body?'selected':''}>${x}</option>`).join('')}</select>
-      <label>امتداد الأرجل (Leg extension, m) - الأساسى 6</label><select id="tl${i}"><option value="">—</option>${['2','4','6','8'].map(x=>`<option ${x===t.leg?'selected':''}>${x}</option>`).join('')}</select>
+      <label>امتداد الجسم (Body extension, m)</label><input id="tb${i}" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="${/^[0-9.]+$/.test(t.body||'')?t.body:''}">
+      <label>امتداد الأرجل (Leg extension, m) - الأساسى 6</label><input id="tl${i}" type="number" inputmode="decimal" step="any" min="0" placeholder="6" value="${/^[0-9.]+$/.test(t.leg||'')?t.leg:''}">
       <label>نوع الأساس (Foundation Type) <small class="tg">[PTS p109]</small></label><select id="tf${i}"><option value="">—</option>${FOUND.map(x=>`<option ${x===t.found?'selected':''}>${x}</option>`).join('')}</select>
       ${t.acts.length?t.acts.map((a,j)=>{const d=actDef(a.k), fl=actFields(d), ctl=new Set(fl.filter(g=>g[5]).map(g=>g[5][0]));
         return `<div class="act"><div class="row"><b>${d.n}</b>${d.ours?'<span class="b amber">إضافة منا</span>':''}${d.tag?`<span class="b gray">${d.tag}</span>`:''}<button type="button" class="btn small ghost" data-ra="${i}.${j}">حذف</button></div>${fl.filter(f=>fvis(f,a.d)).map(f=>fieldHTML(f,a.d[f[0]],P(i,j),ctl)).join('')}${photoBlockHTML(i,j,a)}</div>`}).join(''):'<div class="hint">لسه مفيش أنشطة فى البرج ده</div>'}
