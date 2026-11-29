@@ -279,6 +279,7 @@ const STAGES = {
   ['result','النتيجة','s',['Energized OK','Tripped','Postponed'],1],
   ['notes','ملاحظات','ta',0,0]]}
 };
+const isMgr=()=>me&&(me.role==='pm'||me.role==='admin');
 const ROLE_STAGES={civil:['DR'],ee:['DR'],pm:[],admin:[]};
 const ROLE_NAMES={civil:'مهندس مدني',ee:'مهندس كهرباء',pm:'مدير مشروع',admin:'أدمن'};
 </script><script>// Activities. Field tuple: [key,label,type,options,req,when,tag,x]. types: t n d ta s b ms + fx (fixed text) c (auto) tb (table)
@@ -800,7 +801,7 @@ function render(){
 const stBadge=r=>{const m={draft:['مسودة','gray'],submitted:['مُرسل','blue'],approved:['معتمد','green'],rejected:['مرفوض','red']}[r.status]||['',''];return `<span class="b ${m[1]}">${m[0]}</span>`+(r.data&&r.data.edited&&r.status!=='draft'?'<span class="b amber">عُدّل بعد الإرسال</span>':'')+(r.data&&r.data.incomplete&&r.status==='submitted'?'<span class="b gray">ناقص '+r.data.incomplete+'</span>':'')+(r._pending?'<span class="b amber">لم يُرفع</span>':'')};
 function viewReports(){
   const f=state.filter, list=allReports().filter(r=>f==='all'||r.status===f||(f==='mine'&&r.author===me.id)||(f==='edited'&&r.data&&r.data.edited));
-  const seen=LS.get('dr-seen',{}); const unseen=me.role==='pm'?allReports().filter(r=>r.status==='submitted'&&r.data&&r.data.edited&&(seen[r.id]||'')<r.data.edited.last_at).length:0;
+  const seen=LS.get('dr-seen',{}); const unseen=isMgr()?allReports().filter(r=>r.status==='submitted'&&r.data&&r.data.edited&&(seen[r.id]||'')<r.data.edited.last_at).length:0;
   const names=Object.fromEntries(state.users.map(u=>[u.id,u.full_name||u.username]));
   $('#main').innerHTML=(unseen?`<div class="note" id="edban">⚠️ ${unseen} تقرير اتعدّل بعد الإرسال ومتراجعتوش (اضغط للعرض)</div>`:'')+`<div class="chips">${[['all','الكل'],['mine','تقاريري'],['draft','مسودات'],['submitted','مُرسلة'],['approved','معتمدة'],['rejected','مرفوضة'],['edited','معدّلة بعد الإرسال']].map(c=>`<button class="chip ${f===c[0]?'on':''}" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>`+
   (list.length?list.map(r=>`<div class="card tap" data-id="${r.id}"><div class="row"><b>${actTitle(r)}</b>${stBadge(r)}</div><div class="meta">${actMeta(r)}</div></div>`).join(''):'<div class="empty">مفيش تقارير هنا.</div>');
@@ -927,9 +928,9 @@ const actMeta=r=>r.stage==='DR'?`${esc(r.report_date)} · ${(r.data.towers||[]).
 function viewDetail(id){
   const r=allReports().find(x=>x.id===id); if(!r) return viewReports(); if(r.stage!=='DR') return viewDetailOld(id);
   const H=r.data.header||{}, author=state.users.find(u=>u.id===r.author), mine=r.author===me.id;
-  if(me.role==='pm'&&r.data.edited){ const sn=LS.get('dr-seen',{}); sn[r.id]=r.data.edited.last_at; LS.set('dr-seen',sn); }
+  if(isMgr()&&r.data.edited){ const sn=LS.get('dr-seen',{}); sn[r.id]=r.data.edited.last_at; LS.set('dr-seen',sn); }
   const editNote=r.data.edited?`<div class="note">✏️ اتعدّل بعد الإرسال ${r.data.edited.count} مرة. آخر تعديل: ${esc(new Date(r.data.edited.last_at).toLocaleString())} بواسطة <span data-nt>${esc(r.data.edited.by||'')}</span></div>`:'';
-  const canEdit=mine&&['draft','rejected','submitted'].includes(r.status)&&ROLE_STAGES[me.role].length, canReview=me.role==='pm'&&r.status==='submitted'&&!r._pending;
+  const canEdit=mine&&['draft','rejected','submitted'].includes(r.status)&&ROLE_STAGES[me.role].length, canReview=isMgr()&&r.status==='submitted'&&!r._pending;
   const kvrows=(fl,d)=>fl.filter(f=>f[2]!=='fx'&&d[f[0]]!==undefined&&d[f[0]]!==''&&!(Array.isArray(d[f[0]])&&!d[f[0]].length)).map(f=>{let v=d[f[0]];if(f[2]==='b')v=v==='yes'?'نعم':'لا';if(f[2]==='tb')v=v.map(r=>r.join(' / ')).join('\n');else if(Array.isArray(v))v=v.join('، ');return `<tr><td>${esc(f[1])}</td><td ${['t','ta','n','d'].includes(f[2])?'data-nt':''}>${esc(v)}</td></tr>`}).join('');
   const hdr=[['المشروع',H.project,1],['الطقس',H.weather],['درجة الحرارة',H.temp],['سرعة الرياح',H.wind],['الدائرة',H.circuit],['ممثل الشركة',H.company_rep,1],['المهندس',H.eng_name,1],['رقم الملف',H.eng_file,1],['المقاول',H.contractor,1]].filter(x=>x[1]!==undefined&&x[1]!=='').map(x=>`<tr><td>${x[0]}</td><td ${x[2]?'data-nt':''}>${esc(x[1])}</td></tr>`).join('');
   $('#main').innerHTML=`<div class="card"><div class="row"><h2>${esc(H.project||'—')}</h2>${stBadge(r)}</div><div class="meta">${esc(r.report_date)}${author?' · <span data-nt>'+esc(author.full_name||author.username)+'</span>':''}</div>
@@ -953,7 +954,7 @@ function viewDetailOld(id){
   const author=state.users.find(u=>u.id===r.author); 
   const rows=S.f.filter(f=>r.data&&r.data[f[0]]!==undefined&&r.data[f[0]]!==''&&!(Array.isArray(r.data[f[0]])&&!r.data[f[0]].length)).map(f=>{let v=r.data[f[0]];if(f[2]==='b')v=v==='yes'?'نعم':'لا';if(f[2]==='tb')v=v.map(r=>r.join(' / ')).join('\n');else if(Array.isArray(v))v=v.join('، ');return `<tr><td>${esc(f[1])}</td><td ${['t','ta','n','d'].includes(f[2])?'data-nt':''}>${esc(v)}</td></tr>`}).join('');
   const mine=r.author===me.id, canEdit=mine&&['draft','rejected','submitted'].includes(r.status)&&ROLE_STAGES[me.role].includes(r.stage);
-  const canReview=me.role==='pm'&&r.status==='submitted'&&!r._pending;
+  const canReview=isMgr()&&r.status==='submitted'&&!r._pending;
   $('#main').innerHTML=`<div class="card"><div class="row"><h2>${esc(S.name)}</h2>${stBadge(r)}</div><div class="meta">${esc(r.report_date)} · برج ${esc(r.tower_no||'—')}${author?' · <span data-nt>'+esc(author.full_name||author.username)+'</span>':''}</div>
   ${r.no_activity?'<p>لا يوجد نشاط اليوم.</p>':''}<table class="kv">${rows}</table>
   ${r.review_comment?`<div class="note">تعليق المدير: <span data-nt>${esc(r.review_comment)}</span></div>`:''}
