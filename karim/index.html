@@ -683,7 +683,7 @@ function openCamera(opts){ return new Promise(async resolve=>{
   let busy=0; o.querySelector('[data-s]').onclick=async()=>{ if(busy||!st||opts.getCount()>=PH_MAX) return; busy=1;
     try{ const w=v.videoWidth,h=v.videoHeight; if(!w){busy=0;return} const sc=Math.min(1,1280/Math.max(w,h)), cw=Math.round(w*sc), ch=Math.round(h*sc);
       const c=document.createElement('canvas'); c.width=cw; c.height=ch; const x=c.getContext('2d'); x.drawImage(v,0,0,cw,ch);
-      const g=await phGps(); const txt=phNow()+(g?'  '+g.lat+', '+g.lon:'')+(opts.stamp?'  '+opts.stamp:'');
+      const g=null; /* location off: no GPS requested or stored */ const txt=phNow()+(g?'  '+g.lat+', '+g.lon:'')+(opts.stamp?'  '+opts.stamp:'');
       const fs=Math.max(14,Math.round(cw/42)); x.font='bold '+fs+'px sans-serif'; x.fillStyle='rgba(0,0,0,.55)'; x.fillRect(0,ch-fs*1.8,cw,fs*1.8); x.fillStyle='#fff'; x.textBaseline='middle'; x.fillText(txt,fs*.6,ch-fs*.9);
       const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.72)); const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
       const path=opts.dir+'/'+id+'.jpg'; await phPut({id,path,blob}); opts.onShot({id,path,ts:new Date().toISOString(),gps:g||undefined,kb:Math.round(blob.size/1024)}); cnt();
